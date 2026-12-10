@@ -4,8 +4,8 @@
   "settings": {
     "appearanceTools": true,
     "layout": {
-      "contentSize": "640px",
-      "wideSize": "1200px"
+      "contentSize": "1280px",
+      "wideSize": "1440px"
     },
     "color": {
       "defaultPalette": false,
