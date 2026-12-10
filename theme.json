@@ -25,6 +25,11 @@
           "color": "#283618",
           "name": "Interaction"
         }
+        {
+          "slug": "text",
+          "color": "#FFFFFF",
+          "name": "Texte bouton"
+        },
       ]
     },
     "typography": {
