@@ -12,17 +12,17 @@
       "palette": [
         {
           "slug": "background",
-          "color": "#253935",
+          "color": "#FEFAE0",
           "name": "Fond"
         },
         {
           "slug": "text",
-          "color": "#c8d74f",
+          "color": "#283618",
           "name": "Texte"
         },
         {
           "slug": "Interaction",
-          "color": "#f4e70b",
+          "color": "#283618",
           "name": "Interaction"
         }
       ]
