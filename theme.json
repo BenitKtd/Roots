@@ -24,12 +24,12 @@
           "slug": "Interaction",
           "color": "#283618",
           "name": "Interaction"
-        }
+        },
         {
           "slug": "text in block",
           "color": "#FFFFFF",
           "name": "Texte bouton"
-        },
+        }
       ]
     },
     "typography": {
