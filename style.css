@@ -4,3 +4,29 @@ Template: twentytwentyfive
 Version:     1.0.0
 Text Domain: roots
 */
+
+/* Pop-up : le fond, caché par défaut */
+.wp-block-group.roots-popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgb(0 0 0 / 0.5);
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  margin: 0;
+}
+
+/* Visible quand le JavaScript ajoute "is-open" */
+.wp-block-group.roots-popup.is-open {
+  display: flex;
+}
+
+/* La boîte au centre */
+.roots-popup__boite {
+  background: var(--wp--preset--color--background);
+  width: min(400px, 100%);
+  padding: var(--wp--preset--spacing--lg);
+  border-radius: var(--wp--preset--border-radius--doux-md);
+}   
