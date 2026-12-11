@@ -30,3 +30,39 @@ Text Domain: roots
   padding: var(--wp--preset--spacing--lg);
   border-radius: var(--wp--preset--border-radius--doux-md);
 }   
+
+
+/* Formulaire de connexion : les libellés au-dessus des champs */
+.roots-popup .login-username label,
+.roots-popup .login-password label {
+  display: block;
+  margin-bottom: var(--wp--preset--spacing--sm);
+}
+
+/* Les champs : pleine largeur, bordure, coins arrondis */
+.roots-popup .input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--wp--preset--spacing--sm) var(--wp--preset--spacing--md);
+  border: 2px solid var(--wp--preset--color--text);
+  border-radius: var(--wp--preset--border-radius--doux-sm);
+  font: inherit;
+}
+
+/* Le bouton "Log In" : même style que tes boutons */
+.roots-popup #wp-submit {
+  width: 100%;
+  padding: var(--wp--preset--spacing--sm) var(--wp--preset--spacing--md);
+  border: none;
+  border-radius: var(--wp--preset--border-radius--pill);
+  background: var(--wp--preset--color--text);
+  color: var(--wp--preset--color--background);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Petit effet au survol */
+.roots-popup #wp-submit:hover {
+  opacity: 0.9;
+}

@@ -1,0 +1,125 @@
+/* ============================================
+   Pages de connexion / inscription aux couleurs de Roots
+   Pour changer les couleurs, modifie seulement ces 3 lignes :
+   ============================================ */
+:root {
+  --roots-vert: #283618;
+  --roots-beige: #FEFAE0;
+  --roots-blanc: #FFFFFF;
+}
+
+/* Fond de la page */
+body.login {
+  background: var(--roots-beige);
+  color: var(--roots-vert);
+}
+
+/* Ton logo à la place du logo WordPress */
+.login h1 a {
+  background-image: url('../img/ROOTS%20logo.png');
+  background-size: contain;
+  width: 240px;
+  height: 80px;
+}
+
+/* La boîte du formulaire : un seul bloc vert */
+.login form {
+  background: var(--roots-vert);
+  color: var(--roots-beige);
+  border: none;
+  border-radius: 24px;
+  box-shadow: none;
+  padding: 32px;
+}
+
+/* Textes dans la boîte */
+.login form label,
+.login form p {
+  color: var(--roots-beige);
+  font-size: 1rem;
+}
+
+/* Les champs : texte normal, fond beige, coins arrondis */
+.login form input[type="text"],
+.login form input[type="email"],
+.login form input[type="password"] {
+  font-size: 1rem;
+  line-height: 1.4;
+  min-height: 0;
+  padding: 10px 14px;
+  background: var(--roots-beige);
+  color: var(--roots-vert);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  box-shadow: none;
+  transition: box-shadow 0.2s ease;
+}
+
+/* Champ actif : un halo clair au lieu du contour bleu */
+.login form input[type="text"]:focus,
+.login form input[type="email"]:focus,
+.login form input[type="password"]:focus {
+  outline: none;
+  border-color: transparent;
+  box-shadow: 0 0 0 3px rgb(254 250 224 / 0.45);
+}
+
+/* Case "Se souvenir de moi" */
+.login input[type="checkbox"] {
+  accent-color: var(--roots-beige);
+}
+
+/* Le bouton : beige sur le bloc vert */
+.login .button-primary {
+  background: var(--roots-beige);
+  color: var(--roots-vert);
+  border: none;
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 6px 28px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-shadow: none;
+  box-shadow: none;
+  transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Survol : le bouton se soulève légèrement */
+.login .button-primary:hover {
+  background: var(--roots-blanc);
+  color: var(--roots-vert);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.25);
+}
+
+/* Clic : il redescend */
+.login .button-primary:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* Navigation au clavier : contour clair, sans le halo bleu de WordPress */
+.login .button-primary:focus {
+  background: var(--roots-beige);
+  color: var(--roots-vert);
+  box-shadow: none;
+}
+.login .button-primary:focus-visible {
+  outline: 3px solid var(--roots-beige);
+  outline-offset: 3px;
+}
+
+/* Liens sous la boîte */
+.login #nav a,
+.login #backtoblog a {
+  color: var(--roots-vert);
+}
+
+/* Bandeaux d'information */
+.login .message {
+  border-left-color: var(--roots-vert);
+  border-radius: 12px;
+}
+.login #login_error {
+  border-radius: 12px;
+}
