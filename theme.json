@@ -54,12 +54,52 @@
         {
           "fontFamily": "'Poppins', sans-serif",
           "name": "Poppins",
-          "slug": "poppins"
+          "slug": "poppins",
+          "fontFace": [
+            {
+              "fontFamily": "Poppins",
+              "fontStyle": "normal",
+              "fontWeight": "400",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/poppins-400.woff2"
+              ]
+            },
+            {
+              "fontFamily": "Poppins",
+              "fontStyle": "normal",
+              "fontWeight": "500",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/poppins-500.woff2"
+              ]
+            },
+            {
+              "fontFamily": "Poppins",
+              "fontStyle": "normal",
+              "fontWeight": "700",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/poppins-700.woff2"
+              ]
+            }
+          ]
         },
         {
           "fontFamily": "'Rubik Dirt', system-ui",
           "name": "Rubik Dirt",
-          "slug": "rubik-dirt"
+          "slug": "rubik-dirt",
+          "fontFace": [
+            {
+              "fontFamily": "Rubik Dirt",
+              "fontStyle": "normal",
+              "fontWeight": "400",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/rubik-dirt-400.woff2"
+              ]
+            }
+          ]
         }
       ],
       "fontSizes": [
@@ -80,11 +120,29 @@
         },
         {
           "slug": "h1",
-          "name": "H1 (30px)",
-          "size": "1.875rem",
+          "name": "H1 (36 → 52px)",
+          "size": "3.25rem",
           "fluid": {
-            "min": "1.5rem",
-            "max": "1.875rem"
+            "min": "2.25rem",
+            "max": "3.25rem"
+          }
+        },
+        {
+          "slug": "h2",
+          "name": "H2 (26 → 32px)",
+          "size": "2rem",
+          "fluid": {
+            "min": "1.625rem",
+            "max": "2rem"
+          }
+        },
+        {
+          "slug": "h3",
+          "name": "H3 (20 → 24px)",
+          "size": "1.5rem",
+          "fluid": {
+            "min": "1.25rem",
+            "max": "1.5rem"
           }
         }
       ]
@@ -185,14 +243,26 @@
       "heading": {
         "typography": {
           "fontFamily": "var(--wp--preset--font-family--rubik-dirt)",
-          "fontWeight": "700",
+          "fontWeight": "400",
           "lineHeight": "1.2"
         }
       },
       "h1": {
         "typography": {
-          "fontSize": "var(--wp--preset--font-size--h1)",
-          "fontWeight": "700"
+          "fontSize": "var:preset|font-size|h1",
+          "fontWeight": "400"
+        }
+      },
+      "h2": {
+        "typography": {
+          "fontSize": "var:preset|font-size|h2",
+          "fontWeight": "400"
+        }
+      },
+      "h3": {
+        "typography": {
+          "fontSize": "var:preset|font-size|h3",
+          "fontWeight": "400"
         }
       }
     }
