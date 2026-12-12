@@ -172,3 +172,4 @@ header .wp-block-navigation-item__content[aria-current="page"]::after {
 /* Toute la carte cliquable (s'activera quand le titre aura un lien) */
 .roots-quiz-carte__bandeau h2 a { color: inherit; text-decoration: none; }
 .roots-quiz-carte__bandeau h2 a::after { content: ""; position: absolute; inset: 0; }
+.roots-quiz-carte .wp-block-cover__background { opacity: 0; }
