@@ -30,3 +30,12 @@ document.addEventListener('keydown', (e) => {
       .forEach((popup) => popup.classList.remove('is-open'));
   }
 });
+
+// Menu : marquer le lien de la page où l'on se trouve
+document.querySelectorAll('header .wp-block-navigation-item__content').forEach((lien) => {
+  const page = window.location.pathname.replace(/\/$/, '') || '/';
+  const cible = new URL(lien.href).pathname.replace(/\/$/, '') || '/';
+  if (page === cible) {
+    lien.setAttribute('aria-current', 'page');
+  }
+});

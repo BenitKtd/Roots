@@ -29,6 +29,21 @@
           "slug": "text in block",
           "color": "#FFFFFF",
           "name": "Texte bouton"
+        },
+        {
+          "slug": "button",
+          "color": "#DDA15E",
+          "name": "Bouton"
+        },
+        {
+          "slug": "button-shadow",
+          "color": "#BC6C25",
+          "name": "Ombre bouton"
+        },
+        {
+          "slug": "secondary-background",
+          "color": "#606C38",
+          "name": "Fond secondaire"
         }
       ]
     },
@@ -161,11 +176,6 @@
       "lineHeight": "1.6"
     },
     "elements": {
-      "link": {
-        "color": {
-          "text": "var(--wp--preset--color--Interaction)"
-        }
-      },
       "button": {
         "typography": {
           "fontSize": "var(--wp--preset--font-size--bouton)",
