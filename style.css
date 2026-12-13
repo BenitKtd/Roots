@@ -124,6 +124,22 @@ Text Domain: roots
   color: var(--wp--preset--color--text) !important;
 }
 
+/* Inscription : espacements comme le formulaire de connexion */
+.roots-popup #wppb-register-user .wppb-form-field {
+  margin: 0 0 var(--wp--preset--spacing--md);
+  padding: 0;
+}
+.roots-popup #wppb-register-user label {
+  margin: 0 0 var(--wp--preset--spacing--sm);
+  padding: 0;
+  height: auto;
+}
+
+/* Les retours à la ligne et paragraphes vides ajoutés par Profile Builder */
+.roots-popup #wppb-register-user br { display: none; }
+.roots-popup #wppb-register-user li > p { margin: 0; }
+.roots-popup #wppb-register-user .form-submit { margin: 0; }
+
 /* Pas de cadre de focus au clic de souris (il reste au clavier) */
 .roots-popup__onglets a:focus:not(:focus-visible) { outline: none; }
 
@@ -168,9 +184,15 @@ header.wp-block-template-part {
   border-bottom: 4px solid var(--wp--preset--color--button);
 }
 
+/* Menu en beige : contourne le conflit entre le slug « text » et la classe has-text-color */
+header .wp-block-navigation.has-text-color {
+  color: var(--wp--preset--color--background) !important;
+}
+
 /* Liens du menu : légèrement transparents, pleins au survol */
 header .wp-block-navigation-item__content {
   position: relative;
+   color: var(--wp--preset--color--background);   /* ← ajout : menu en beige */
   text-decoration: none;
   opacity: 0.8;
   transition: opacity 0.2s;
