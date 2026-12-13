@@ -260,3 +260,81 @@ header .wp-block-navigation-item__content[aria-current="page"]::after {
     margin: -60px 16px 0 !important;
   }
 }
+
+
+/* ===== Page À propos : L'équipe (convention BEM) =====
+   Sur chaque ligne de membre (le groupe Rangée qui contient le nom, le rôle
+   et la description) -> classe roots-membre
+   Photo : un bloc Image placé en premier dans la ligne devient un rond.
+   Sans image, un rond « Photo » s'affiche à la place.
+*/
+
+/* La ligne : photo + nom/rôle à gauche, description à droite */
+.wp-block-group.roots-membre {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--wp--preset--spacing--lg);
+  padding: var(--wp--preset--spacing--md) 0 !important;
+}
+
+/* Le bloc nom + rôle prend la place libre, la description part à droite */
+.roots-membre > .wp-block-group { margin-right: auto !important; }
+
+/* La photo ronde */
+.roots-membre > .wp-block-image,
+.roots-membre:not(:has(img))::before {
+  flex: 0 0 70px;
+  width: 70px;
+  height: 70px;
+  margin: 0 !important;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.roots-membre > .wp-block-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* Le rond de remplacement tant qu'il n'y a pas de photo */
+.roots-membre:not(:has(img))::before {
+  content: "Photo";
+  display: grid;
+  place-items: center;
+  background: rgb(40 54 24 / 0.55);
+  color: var(--wp--preset--color--background);
+  font-size: .7rem;
+}
+
+/* Le prénom : Poppins gras (et pas Rubik Dirt) */
+.roots-membre h3 {
+  margin: 0 !important;
+  font-family: var(--wp--preset--font-family--poppins);
+  font-size: var(--wp--preset--font-size--h-3) !important;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Le rôle : petites capitales espacées */
+.roots-membre > .wp-block-group p {
+  margin: .2rem 0 0 !important;
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: rgb(254 250 224 / 0.7) !important;
+}
+
+/* La description à droite */
+.roots-membre > p {
+  margin: 0 !important;
+  max-width: 40ch;
+  color: rgb(254 250 224 / 0.85) !important;
+}
+
+/* Mobile : la description passe sous le nom */
+@media (max-width: 700px) {
+  .roots-membre > p { flex-basis: 100%; max-width: none; }
+}
