@@ -338,3 +338,145 @@ header .wp-block-navigation-item__content[aria-current="page"]::after {
 @media (max-width: 700px) {
   .roots-membre > p { flex-basis: 100%; max-width: none; }
 }
+
+
+/* ===== Accueil : les 3 étapes autour de l'arbre (convention BEM) =====
+   Classes déjà posées dans l'éditeur :
+   roots-arbre (groupe parent) > roots-arbre__img (image) + roots-etapes (groupe des cartes)
+   > etape etape--1 / --2 / --3, avec etape__1 sur le paragraphe « Etape X »
+*/
+
+/* L'arbre et les cartes partagent la même case de grille : elles se posent dessus */
+.wp-block-group.roots-arbre {
+  display: grid;
+  max-width: 1200px !important;
+  margin-inline: auto !important;
+}
+.roots-arbre > * {
+  grid-area: 1 / 1;
+  margin: 0 !important;
+  max-width: none !important;
+}
+
+/* L'arbre, centré */
+.roots-arbre__img {
+  justify-self: center;
+  width: min(830px, 70%);
+}
+.roots-arbre__img img { width: 100%; height: auto; }
+
+/* Les cartes : 2 colonnes, le tronc passe dans l'espace du milieu */
+.wp-block-group.roots-etapes {
+  z-index: 1;
+  align-self: end;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 26%;
+  align-items: start;
+  padding: 0 0 var(--wp--preset--spacing--3) !important; /* garde de la place au-dessus du footer */
+  counter-reset: etape;
+}
+
+/* Placement en zigzag : 1 à gauche, 2 à droite un peu plus bas, 3 à gauche */
+.etape--1 { grid-column: 1; grid-row: 1; }
+.etape--2 { grid-column: 2; grid-row: 1; margin-top: 7.5rem !important; }
+.etape--3 { grid-column: 1; grid-row: 2; margin-top: 1.5rem !important; }
+
+/* La carte : pastille + titre sur la 1re ligne, texte en dessous */
+.wp-block-group.etape {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: var(--wp--preset--spacing--md);
+  width: 100%;
+  max-width: none !important;
+  box-sizing: border-box;
+  padding: var(--wp--preset--spacing--lg) var(--wp--preset--spacing--1) !important;
+  border-radius: 1rem !important;
+  background: var(--wp--preset--color--text) !important;
+  counter-increment: etape;
+}
+.etape > * {
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* La pastille « 01 » : le texte « Etape 1 » reste lisible par les lecteurs d'écran */
+.etape .etape__1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1 !important;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--wp--preset--color--secondary-background);
+  font-size: 0 !important;
+}
+.etape .etape__1::before {
+  content: counter(etape, decimal-leading-zero);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--wp--preset--color--background);
+  line-height: 1;
+  transform: translateY(0.06em); /* Poppins est dessinée un peu haut : on recentre à l'œil */
+}
+
+/* Le titre */
+.etape h5 {
+  font-family: var(--wp--preset--font-family--poppins);
+  font-size: var(--wp--preset--font-size--h-3) !important;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--wp--preset--color--background) !important;
+}
+
+/* Le texte */
+.etape h5 + p {
+  grid-column: 1 / -1;
+  margin-top: var(--wp--preset--spacing--md) !important;
+  font-size: 1rem !important;
+  font-weight: 400 !important;
+  color: var(--wp--preset--color--background) !important;
+}
+
+/* Les petits traits entre les cartes et le tronc */
+.etape::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 4.5rem;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--wp--preset--color--text);
+}
+.etape--1::after,
+.etape--3::after { right: -6rem; }
+.etape--2::after { left: -3.5rem; width: 2.5rem; }
+
+/* Le pied du tronc touche le footer (uniquement sur une page qui contient l'arbre) */
+main:has(.roots-arbre) { margin-bottom: 0 !important; }
+main:has(.roots-arbre) > .wp-block-group { padding-bottom: 0 !important; }
+/* Le footer passe par-dessus le pied du tronc : on ne voit plus la base irrégulière */
+.wp-site-blocks:has(.roots-arbre) > .wp-block-template-part:last-child {
+  margin-block-start: 0 !important;
+  position: relative;
+  z-index: 2;
+}
+.wp-block-group.roots-arbre { margin-bottom: -40px !important; padding-bottom: 0 !important; }
+.roots-arbre__img img { vertical-align: bottom; }
+
+/* Tablette et mobile : l'arbre en haut, les cartes empilées dessous, sans traits */
+@media (max-width: 900px) {
+  .wp-block-group.roots-arbre { display: block; }
+  .wp-block-group.roots-etapes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wp--preset--spacing--md);
+    padding: var(--wp--preset--spacing--lg) var(--wp--preset--spacing--md) !important;
+  }
+  .etape--2, .etape--3 { margin-top: 0 !important; }
+  .etape::after { display: none; }
+}
