@@ -16,6 +16,7 @@ Text Domain: roots
   justify-content: center;
   padding: 1rem;
   margin: 0;
+  .roots-popup__panneau[hidden] { display: none !important; }
 }
 
 /* Visible quand le JavaScript ajoute "is-open" */

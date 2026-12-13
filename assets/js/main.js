@@ -39,3 +39,32 @@ document.querySelectorAll('header .wp-block-navigation-item__content').forEach((
     lien.setAttribute('aria-current', 'page');
   }
 });
+
+/* ===== Onglets de la pop-up (Connexion / Inscription) ===== */
+document.querySelectorAll('.roots-popup').forEach((popup) => {
+  const panneaux = popup.querySelectorAll('.roots-popup__panneau');
+  if (!panneaux.length) return;
+
+  // Affiche le panneau demandé, cache les autres, et marque l'onglet actif
+  function afficher(id) {
+    panneaux.forEach((p) => { p.hidden = p.id !== id; });
+    popup.querySelectorAll('.roots-popup__onglets a').forEach((a) => {
+      a.setAttribute('aria-current', a.getAttribute('href') === '#' + id ? 'true' : 'false');
+    });
+  }
+
+  // Clic sur un onglet, ou sur « Créer un compte »
+  popup.querySelectorAll('a[href^="#onglet-"]').forEach((lien) => {
+    lien.addEventListener('click', (e) => {
+      e.preventDefault();
+      afficher(lien.getAttribute('href').slice(1));
+    });
+  });
+
+  // Le bouton Connexion du header rouvre toujours sur le premier onglet
+  document.querySelectorAll(`a[href="#${popup.id}"]`).forEach((a) => {
+    a.addEventListener('click', () => afficher(panneaux[0].id));
+  });
+
+  afficher(panneaux[0].id); // au chargement : Connexion
+});
