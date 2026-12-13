@@ -5,7 +5,9 @@ Version:     1.0.0
 Text Domain: roots
 */
 
-/* Pop-up : le fond, caché par défaut */
+/* ===== POP-UP CONNEXION / INSCRIPTION (design F) ===== */
+
+/* Le fond sombre, caché par défaut */
 .wp-block-group.roots-popup {
   display: none;
   position: fixed;
@@ -16,57 +18,114 @@ Text Domain: roots
   justify-content: center;
   padding: 1rem;
   margin: 0;
-  .roots-popup__panneau[hidden] { display: none !important; }
 }
+.wp-block-group.roots-popup.is-open { display: flex; }
 
-/* Visible quand le JavaScript ajoute "is-open" */
-.wp-block-group.roots-popup.is-open {
-  display: flex;
-}
-
-/* La boîte au centre */
+/* La boîte : vert forêt, texte beige */
 .roots-popup__boite {
-  background: var(--wp--preset--color--background);
+  background: var(--wp--preset--color--text);
+  color: var(--wp--preset--color--background);
   width: min(400px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
   padding: var(--wp--preset--spacing--lg);
   border-radius: var(--wp--preset--border-radius--doux-md);
-}   
+}
+.roots-popup__boite a { color: inherit; }
 
+/* Les onglets : centrés, l'actif souligné en ocre */
+.roots-popup__onglets {
+  justify-content: center;
+  gap: 1.5rem;
+  border-bottom: 1px solid rgb(254 250 224 / 0.2);
+  margin-bottom: var(--wp--preset--spacing--md);
+}
+.roots-popup__onglets p { margin: 0; }
+.roots-popup__onglets a {
+  display: inline-block;
+  padding-bottom: .5rem;
+  border-bottom: 3px solid transparent;
+  text-decoration: none;
+  opacity: .7;
+}
+.roots-popup__onglets a[aria-current="true"] {
+  opacity: 1;
+  font-weight: 500;
+  border-bottom-color: var(--wp--preset--color--button);
+}
 
-/* Formulaire de connexion : les libellés au-dessus des champs */
-.roots-popup .login-username label,
-.roots-popup .login-password label {
+/* Un seul panneau visible à la fois */
+.roots-popup__panneau[hidden] { display: none !important; }
+
+/* Contour visible au clavier (accessibilité) */
+.roots-popup a:focus-visible,
+.roots-popup input:focus-visible {
+  outline: 2px solid var(--wp--preset--color--button);
+  outline-offset: 2px;
+}
+
+/* Les libellés au-dessus des champs (les deux formulaires) */
+.roots-popup label {
   display: block;
   margin-bottom: var(--wp--preset--spacing--sm);
 }
 
-/* Les champs : pleine largeur, bordure, coins arrondis */
-.roots-popup .input {
+/* Profile Builder : on retire les puces de sa liste */
+.roots-popup .wppb-user-forms ul { list-style: none; padding: 0; margin: 0; }
+
+/* Les champs : blancs, sans bordure, coins arrondis */
+.roots-popup input[type="text"],
+.roots-popup input[type="email"],
+.roots-popup input[type="password"] {
   width: 100%;
   box-sizing: border-box;
   padding: var(--wp--preset--spacing--sm) var(--wp--preset--spacing--md);
-  border: 2px solid var(--wp--preset--color--text);
+  border: none;
   border-radius: var(--wp--preset--border-radius--doux-sm);
+  background: #fff;
+  color: var(--wp--preset--color--text);
   font: inherit;
 }
 
-/* Le bouton "Log In" : même style que tes boutons */
-.roots-popup #wp-submit {
+/* Les boutons d'envoi (Se connecter / Créer mon compte) : ocre, comme Connexion */
+.roots-popup input[type="submit"] {
   width: 100%;
   padding: var(--wp--preset--spacing--sm) var(--wp--preset--spacing--md);
   border: none;
   border-radius: var(--wp--preset--border-radius--pill);
-  background: var(--wp--preset--color--text);
-  color: var(--wp--preset--color--background);
+  background: var(--wp--preset--color--button);
+  color: var(--wp--preset--color--text);
   font: inherit;
   font-weight: 700;
   cursor: pointer;
+  box-shadow: 0 4px 0 var(--wp--preset--color--button-shadow);
+  transition: transform .12s, box-shadow .12s;
+}
+.roots-popup input[type="submit"]:active {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+/* Profile Builder : on cible le formulaire par son identifiant (plus fort que des classes) */
+.roots-popup #wppb-register-user label { color: inherit; }
+
+.roots-popup #wppb-register-user input[type="text"],
+.roots-popup #wppb-register-user input[type="email"],
+.roots-popup #wppb-register-user input[type="password"] {
+  border: none;
+  border-radius: var(--wp--preset--border-radius--doux-sm);
 }
 
-/* Petit effet au survol */
-.roots-popup #wp-submit:hover {
-  opacity: 0.9;
+.roots-popup #wppb-register-user input[type="submit"] {
+  width: 100%;
+  height: auto;
+  padding: var(--wp--preset--spacing--sm) var(--wp--preset--spacing--md);
+  border-radius: var(--wp--preset--border-radius--pill);
+  background: var(--wp--preset--color--button);
+  color: var(--wp--preset--color--text) !important;
 }
+
+/* Pas de cadre de focus au clic de souris (il reste au clavier) */
+.roots-popup__onglets a:focus:not(:focus-visible) { outline: none; }
 
 /* ===== HEADER ===== */
 
