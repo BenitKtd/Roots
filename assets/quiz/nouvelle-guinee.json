@@ -1,0 +1,16 @@
+{
+  "titre": "Nouvelle-Guinée",
+  "seuil": 0.6,
+  "questions": [
+    { "question": "Question test 1 : quelle est la bonne réponse ?", "reponses": ["Réponse A (bonne)", "Réponse B", "Réponse C", "Réponse D"], "bonne": 0, "explication": "Explication test 1.", "source": { "titre": "Source test 1", "url": "https://example.com" } },
+    { "question": "Question test 2 : quelle est la bonne réponse ?", "reponses": ["Réponse A", "Réponse B (bonne)", "Réponse C", "Réponse D"], "bonne": 1, "explication": "Explication test 2.", "source": { "titre": "Source test 2", "url": "https://example.com" } },
+    { "question": "Question test 3 : quelle est la bonne réponse ?", "reponses": ["Réponse A", "Réponse B", "Réponse C (bonne)"], "bonne": 2, "explication": "Explication test 3.", "source": { "titre": "Source test 3", "url": "https://example.com" } },
+    { "question": "Question test 4 : quelle est la bonne réponse ?", "reponses": ["Réponse A", "Réponse B", "Réponse C", "Réponse D (bonne)"], "bonne": 3, "explication": "Explication test 4.", "source": { "titre": "Source test 4", "url": "https://example.com" } },
+    { "question": "Question test 5 : une question volontairement longue, pour vérifier que le texte passe bien à la ligne sur un petit écran de téléphone sans casser la carte ?", "reponses": ["Réponse A (bonne), elle aussi assez longue pour tenir sur deux lignes sur mobile", "Réponse B", "Réponse C", "Réponse D"], "bonne": 0, "explication": "Explication test 5, plus longue que les autres : elle sert à vérifier que le panneau qui glisse s'agrandit correctement quand le texte prend plusieurs lignes.", "source": { "titre": "Source test 5", "url": "https://example.com" } },
+    { "question": "Question test 6 : vrai ou faux ?", "reponses": ["Vrai (bonne)", "Faux"], "bonne": 0, "explication": "Explication test 6.", "source": { "titre": "Source test 6", "url": "https://example.com" } },
+    { "question": "Question test 7 : quelle est la bonne réponse ?", "reponses": ["Réponse A", "Réponse B (bonne)", "Réponse C", "Réponse D"], "bonne": 1, "explication": "Explication test 7.", "source": { "titre": "Source test 7", "url": "https://example.com" } },
+    { "question": "Question test 8 : quelle est la bonne réponse ?", "reponses": ["Réponse A", "Réponse B", "Réponse C (bonne)", "Réponse D"], "bonne": 2, "explication": "Explication test 8.", "source": { "titre": "Source test 8", "url": "https://example.com" } },
+    { "question": "Question test 9 : quelle est la bonne réponse ?", "reponses": ["Réponse A", "Réponse B", "Réponse C (bonne)"], "bonne": 2, "explication": "Explication test 9.", "source": { "titre": "Source test 9", "url": "https://example.com" } },
+    { "question": "Question test 10 : quelle est la bonne réponse ?", "reponses": ["Réponse A", "Réponse B", "Réponse C", "Réponse D (bonne)"], "bonne": 3, "explication": "Explication test 10.", "source": { "titre": "Source test 10", "url": "https://example.com" } }
+  ]
+}
