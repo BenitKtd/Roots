@@ -1,0 +1,150 @@
+/* ===== Quiz : l'intérieur de la carte verte (chargé seulement sur les pages de quiz) ===== */
+
+.roots-quiz {
+  --roots-quiz-faux: #9E4A3A; /* réponse fausse (brique) : cette couleur n'est pas dans la palette du thème */
+}
+
+/* Les graines : une par question */
+.roots-quiz__graines {
+  display: flex;
+  justify-content: center;
+  gap: var(--wp--preset--spacing--sm);
+  margin-bottom: var(--wp--preset--spacing--md);
+}
+.roots-quiz__graine {
+  width: 10px;
+  height: 14px;
+  border: 2px solid var(--wp--preset--color--background);
+  border-radius: 50%; /* un ovale = une graine */
+}
+.roots-quiz__graine--faite { background: var(--wp--preset--color--background); opacity: .5; }
+.roots-quiz__graine--en-cours { background: var(--wp--preset--color--background); }
+
+/* La question : Poppins, plus lisible que Rubik Dirt pour une phrase entière */
+.roots-quiz__question {
+  margin: 0 0 var(--wp--preset--spacing--md);
+  font-family: var(--wp--preset--font-family--poppins);
+  font-size: var(--wp--preset--font-size--h-3);
+  font-weight: 500;
+}
+.roots-quiz__question:focus { outline: none; } /* focus placé par le JS, pas par le clavier */
+
+/* Les réponses */
+.roots-quiz__reponses {
+  display: grid;
+  gap: var(--wp--preset--spacing--sm);
+}
+.roots-quiz__reponse {
+  min-height: 44px;
+  padding: var(--wp--preset--spacing--sm) var(--wp--preset--spacing--md);
+  border: 2px solid var(--wp--preset--color--background);
+  border-radius: var(--wp--preset--border-radius--doux-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--wp--preset--font-size--bouton);
+  text-align: left;
+  cursor: pointer;
+}
+.roots-quiz__reponse:hover:not(:disabled) { background: rgba(254, 250, 224, .1); } /* crème très léger */
+.roots-quiz__reponse:focus-visible { outline: 3px solid var(--wp--preset--color--background); outline-offset: 2px; }
+.roots-quiz__reponse:disabled { cursor: default; opacity: .6; }
+
+/* Après le clic : juste = olive, fausse = brique, avec ✓ / ✕ pour ne pas compter que sur la couleur */
+.roots-quiz__reponse.roots-quiz__reponse--juste {
+  opacity: 1;
+  border-color: var(--wp--preset--color--secondary-background);
+  background: var(--wp--preset--color--secondary-background);
+}
+.roots-quiz__reponse.roots-quiz__reponse--fausse {
+  opacity: 1;
+  border-color: var(--roots-quiz-faux);
+  background: var(--roots-quiz-faux);
+}
+.roots-quiz__reponse--juste::after { content: " ✓"; }
+.roots-quiz__reponse--fausse::after { content: " ✕"; }
+
+/* Le panneau qui glisse depuis le bas de la carte */
+.roots-quiz__panneau {
+  margin-top: var(--wp--preset--spacing--md);
+  padding: var(--wp--preset--spacing--md);
+  border-radius: var(--wp--preset--border-radius--doux-md);
+  background: var(--wp--preset--color--background);
+  color: var(--wp--preset--color--text);
+  animation: roots-quiz-glisse .3s ease-out;
+}
+@keyframes roots-quiz-glisse {
+  from { opacity: 0; transform: translateY(16px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .roots-quiz__panneau { animation: none; } /* pas d'animation pour qui l'a désactivée */
+}
+.roots-quiz__verdict { margin: 0 0 var(--wp--preset--spacing--sm); font-weight: 700; }
+.roots-quiz__explication { margin: 0 0 var(--wp--preset--spacing--sm); }
+.roots-quiz__source {
+  display: inline-block;
+  margin-bottom: var(--wp--preset--spacing--md);
+  color: inherit;
+  font-size: var(--wp--preset--font-size--titre);
+}
+
+/* « Question suivante » : bouton ocre qui s'enfonce au clic, comme Connexion */
+.roots-quiz__suivant {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: var(--wp--preset--spacing--sm) var(--wp--preset--spacing--md);
+  border: none;
+  border-radius: var(--wp--preset--border-radius--pill);
+  background: var(--wp--preset--color--button);
+  color: var(--wp--preset--color--text);
+  font: inherit;
+  font-size: var(--wp--preset--font-size--bouton);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--wp--preset--color--button-shadow);
+  transition: transform .12s, box-shadow .12s;
+}
+.roots-quiz__suivant:active { transform: translateY(4px); box-shadow: none; }
+.roots-quiz__suivant:focus-visible { outline: 3px solid var(--wp--preset--color--text); outline-offset: 2px; }
+
+/* L'écran de fin */
+.roots-quiz__arbre {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto var(--wp--preset--spacing--md);
+  border-radius: 50%;
+  background: rgba(254, 250, 224, .1); /* crème très léger */
+  font-size: 3rem;
+}
+.roots-quiz__graine--juste { background: var(--wp--preset--color--secondary-background); }
+.roots-quiz__graine--fausse { background: var(--roots-quiz-faux); }
+.roots-quiz__score {
+  margin: 0;
+  font-family: var(--wp--preset--font-family--poppins);
+  font-size: var(--wp--preset--font-size--h-2);
+  font-weight: 700;
+  text-align: center;
+}
+.roots-quiz__message { margin: var(--wp--preset--spacing--sm) 0 var(--wp--preset--spacing--md); text-align: center; }
+.roots-quiz .roots-quiz__partager { justify-content: center; } /* les boutons WordPress, centrés */
+.roots-quiz__rejouer {
+  display: block;
+  min-height: 44px;
+  margin: var(--wp--preset--spacing--sm) auto 0;
+  padding: 0 var(--wp--preset--spacing--md);
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.roots-quiz__rejouer:focus-visible { outline: 3px solid var(--wp--preset--color--background); outline-offset: 2px; }
+
+/* Le focus placé par le JS (pas par le clavier) : pas de cadre */
+.roots-quiz__verdict:focus,
+.roots-quiz__score:focus { outline: none; }
