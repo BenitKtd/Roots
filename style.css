@@ -5,7 +5,9 @@ Version:     1.0.0
 Text Domain: roots
 */
 
-/* Pop-up : le fond, caché par défaut */
+/* ===== POP-UP CONNEXION / INSCRIPTION (design F) ===== */
+
+/* Le fond sombre, caché par défaut */
 .wp-block-group.roots-popup {
   display: none;
   position: fixed;
@@ -17,54 +19,180 @@ Text Domain: roots
   padding: 1rem;
   margin: 0;
 }
+.wp-block-group.roots-popup.is-open { display: flex; }
 
-/* Visible quand le JavaScript ajoute "is-open" */
-.wp-block-group.roots-popup.is-open {
-  display: flex;
-}
-
-/* La boîte au centre */
+/* La boîte : vert forêt, texte beige */
 .roots-popup__boite {
-  background: var(--wp--preset--color--background);
+  background: var(--wp--preset--color--text);
+  color: var(--wp--preset--color--background);
   width: min(400px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
   padding: var(--wp--preset--spacing--lg);
   border-radius: var(--wp--preset--border-radius--doux-md);
-}   
+  position: relative; /* repère pour placer la croix */
+}
+.roots-popup__boite a { color: inherit; }
 
-
-/* Formulaire de connexion : les libellés au-dessus des champs */
-.roots-popup .login-username label,
-.roots-popup .login-password label {
-  display: block;
-  margin-bottom: var(--wp--preset--spacing--sm);
+/* Les onglets : centrés, l'actif souligné en ocre */
+.roots-popup__onglets {
+  justify-content: center;
+  gap: 1.5rem;
+  border-bottom: 1px solid rgb(254 250 224 / 0.2);
+  margin-bottom: var(--wp--preset--spacing--md);
+}
+.roots-popup__onglets p { margin: 0; }
+.roots-popup__onglets a {
+  display: inline-block;
+  padding-bottom: .5rem;
+  border-bottom: 3px solid transparent;
+  text-decoration: none;
+  opacity: .7;
+}
+.roots-popup__onglets a[aria-current="true"] {
+  opacity: 1;
+  font-weight: 500;
+  border-bottom-color: var(--wp--preset--color--button);
 }
 
-/* Les champs : pleine largeur, bordure, coins arrondis */
-.roots-popup .input {
+/* Un seul panneau visible à la fois */
+.roots-popup__panneau[hidden] { display: none !important; }
+
+/* Contour visible au clavier (accessibilité) */
+.roots-popup a:focus-visible,
+.roots-popup input:focus-visible {
+  outline: 2px solid var(--wp--preset--color--button);
+  outline-offset: 2px;
+}
+
+/* Les libellés au-dessus des champs (les deux formulaires) */
+.roots-popup label {
+  display: block;
+  margin-bottom: var(--wp--preset--spacing--sm);
+  font-size: 1rem;
+
+}
+
+/* Profile Builder : on retire les puces de sa liste */
+.roots-popup .wppb-user-forms ul { list-style: none; padding: 0; margin: 0; }
+
+/* Les champs : blancs, sans bordure, coins arrondis */
+.roots-popup input[type="text"],
+.roots-popup input[type="email"],
+.roots-popup input[type="password"] {
   width: 100%;
   box-sizing: border-box;
   padding: var(--wp--preset--spacing--sm) var(--wp--preset--spacing--md);
-  border: 2px solid var(--wp--preset--color--text);
+  border: none;
   border-radius: var(--wp--preset--border-radius--doux-sm);
+  background: #fff;
+  color: var(--wp--preset--color--text);
   font: inherit;
 }
 
-/* Le bouton "Log In" : même style que tes boutons */
-.roots-popup #wp-submit {
+/* Les boutons d'envoi (Se connecter / Créer mon compte) : ocre, comme Connexion */
+.roots-popup input[type="submit"] {
   width: 100%;
   padding: var(--wp--preset--spacing--sm) var(--wp--preset--spacing--md);
   border: none;
   border-radius: var(--wp--preset--border-radius--pill);
-  background: var(--wp--preset--color--text);
-  color: var(--wp--preset--color--background);
+  background: var(--wp--preset--color--button);
+  color: var(--wp--preset--color--text);
   font: inherit;
   font-weight: 700;
   cursor: pointer;
+  box-shadow: 0 4px 0 var(--wp--preset--color--button-shadow);
+  transition: transform .12s, box-shadow .12s;
+}
+.roots-popup input[type="submit"]:active {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+/* Profile Builder : on cible le formulaire par son identifiant (plus fort que des classes) */
+.roots-popup #wppb-register-user input[type="text"],
+.roots-popup #wppb-register-user input[type="email"],
+.roots-popup #wppb-register-user input[type="password"] {
+  border: none;
+  border-radius: var(--wp--preset--border-radius--doux-sm);
 }
 
-/* Petit effet au survol */
-.roots-popup #wp-submit:hover {
-  opacity: 0.9;
+.roots-popup #wppb-register-user input[type="submit"] {
+  width: 100%;
+  height: auto;
+  padding: var(--wp--preset--spacing--sm) var(--wp--preset--spacing--md);
+  border-radius: var(--wp--preset--border-radius--pill);
+  background: var(--wp--preset--color--button);
+  color: var(--wp--preset--color--text) !important;
+}
+
+/* Inscription : libellés et espacements comme le formulaire de connexion */
+.roots-popup #wppb-register-user .wppb-form-field {
+  margin: 0 0 var(--wp--preset--spacing--md);
+  padding: 0;
+}
+.roots-popup #wppb-register-user label {
+  margin: 0 0 var(--wp--preset--spacing--sm);
+  padding: 0;
+  height: auto;
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+/* Les retours à la ligne et paragraphes vides ajoutés par Profile Builder */
+.roots-popup #wppb-register-user br { display: none; }
+.roots-popup #wppb-register-user li > p { margin: 0; }
+.roots-popup #wppb-register-user .form-submit { margin: 0; }
+
+/* Pas de cadre de focus au clic de souris (il reste au clavier) */
+.roots-popup__onglets a:focus:not(:focus-visible) { outline: none; }
+
+/* ===== Croix de fermeture en haut à droite ===== */
+
+/* Le bloc « Fermer » sort du flux et va en haut à droite */
+.roots-popup__boite .roots-popup__fermer {
+  position: absolute;
+  top: .5rem;
+  right: .5rem;
+  margin: 0;
+}
+
+/* Le bouton : transparent, 44 × 44 px (taille minimale au doigt) */
+.roots-popup__fermer .wp-block-button__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--wp--preset--color--background);
+  font-size: 0;            /* cache le mot « Fermer » à l'écran… */
+  opacity: .85;
+  cursor: pointer;
+}
+.roots-popup__fermer .wp-block-button__link::before {
+  content: "✕";            /* …et affiche une croix à la place */
+  font-size: 1.25rem;
+}
+.roots-popup__fermer .wp-block-button__link:hover { opacity: 1; }
+
+/* On cache « Envoyer mes identifiants par e-mail » (envoyer un mot de passe par e-mail n'est pas sûr) */
+.roots-popup #wppb-register-user .wppb-send-credentials-checkbox { display: none; }
+
+/* Lien « Mot de passe oublié ? » : petit, aligné à droite, sous le bouton */
+.roots-popup__oubli {
+  margin: var(--wp--preset--spacing--sm) 0 0;
+  text-align: right;
+  font-size: var(--wp--preset--font-size--titre);
+}
+
+/* Une fois connecté : la pop-up ne garde que « Déconnexion » */
+.logged-in .roots-popup__onglets,
+.logged-in #onglet-inscription,
+.logged-in #onglet-connexion > :not(.wp-block-loginout) {
+  display: none !important;
 }
 
 /* ===== HEADER ===== */
@@ -72,6 +200,11 @@ Text Domain: roots
 /* Liseré couleur "Bouton" sous le header */
 header.wp-block-template-part {
   border-bottom: 4px solid var(--wp--preset--color--button);
+}
+
+/* Menu en beige : contourne le conflit entre le slug « text » et la classe has-text-color */
+header .wp-block-navigation.has-text-color {
+  color: var(--wp--preset--color--background) !important;
 }
 
 /* Liens du menu : légèrement transparents, pleins au survol */
