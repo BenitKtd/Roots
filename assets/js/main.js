@@ -68,3 +68,11 @@ document.querySelectorAll('.roots-popup').forEach((popup) => {
 
   afficher(panneaux[0].id); // au chargement : Connexion
 });
+
+/* ===== Après une erreur d'inscription : rouvrir la pop-up sur « Inscription » ===== */
+const formInscription = document.querySelector('#wppb-register-user');
+if (formInscription && formInscription.querySelector('.wppb-error, .wppb-field-error, .wppb-form-error')) {
+  const popup = formInscription.closest('.roots-popup');
+  popup.classList.add('is-open');                                    // ouvre la pop-up
+  popup.querySelector('a[href="#onglet-inscription"]')?.click();     // et passe sur l'onglet Inscription
+}

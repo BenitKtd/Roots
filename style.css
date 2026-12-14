@@ -30,6 +30,7 @@ Text Domain: roots
   overflow-y: auto;
   padding: var(--wp--preset--spacing--lg);
   border-radius: var(--wp--preset--border-radius--doux-md);
+  position: relative; /* repère pour placer la croix */
 }
 .roots-popup__boite a { color: inherit; }
 
@@ -68,6 +69,8 @@ Text Domain: roots
 .roots-popup label {
   display: block;
   margin-bottom: var(--wp--preset--spacing--sm);
+  font-size: 1rem;
+
 }
 
 /* Profile Builder : on retire les puces de sa liste */
@@ -106,8 +109,6 @@ Text Domain: roots
   box-shadow: none;
 }
 /* Profile Builder : on cible le formulaire par son identifiant (plus fort que des classes) */
-.roots-popup #wppb-register-user label { color: inherit; }
-
 .roots-popup #wppb-register-user input[type="text"],
 .roots-popup #wppb-register-user input[type="email"],
 .roots-popup #wppb-register-user input[type="password"] {
@@ -124,7 +125,7 @@ Text Domain: roots
   color: var(--wp--preset--color--text) !important;
 }
 
-/* Inscription : espacements comme le formulaire de connexion */
+/* Inscription : libellés et espacements comme le formulaire de connexion */
 .roots-popup #wppb-register-user .wppb-form-field {
   margin: 0 0 var(--wp--preset--spacing--md);
   padding: 0;
@@ -133,6 +134,9 @@ Text Domain: roots
   margin: 0 0 var(--wp--preset--spacing--sm);
   padding: 0;
   height: auto;
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 400;
 }
 
 /* Les retours à la ligne et paragraphes vides ajoutés par Profile Builder */
@@ -144,9 +148,6 @@ Text Domain: roots
 .roots-popup__onglets a:focus:not(:focus-visible) { outline: none; }
 
 /* ===== Croix de fermeture en haut à droite ===== */
-
-/* La boîte sert de repère pour placer la croix */
-.roots-popup__boite { position: relative; }
 
 /* Le bloc « Fermer » sort du flux et va en haut à droite */
 .roots-popup__boite .roots-popup__fermer {
@@ -177,6 +178,23 @@ Text Domain: roots
 }
 .roots-popup__fermer .wp-block-button__link:hover { opacity: 1; }
 
+/* On cache « Envoyer mes identifiants par e-mail » (envoyer un mot de passe par e-mail n'est pas sûr) */
+.roots-popup #wppb-register-user .wppb-send-credentials-checkbox { display: none; }
+
+/* Lien « Mot de passe oublié ? » : petit, aligné à droite, sous le bouton */
+.roots-popup__oubli {
+  margin: var(--wp--preset--spacing--sm) 0 0;
+  text-align: right;
+  font-size: var(--wp--preset--font-size--titre);
+}
+
+/* Une fois connecté : la pop-up ne garde que « Déconnexion » */
+.logged-in .roots-popup__onglets,
+.logged-in #onglet-inscription,
+.logged-in #onglet-connexion > :not(.wp-block-loginout) {
+  display: none !important;
+}
+
 /* ===== HEADER ===== */
 
 /* Liseré couleur "Bouton" sous le header */
@@ -192,7 +210,6 @@ header .wp-block-navigation.has-text-color {
 /* Liens du menu : légèrement transparents, pleins au survol */
 header .wp-block-navigation-item__content {
   position: relative;
-   color: var(--wp--preset--color--background);   /* ← ajout : menu en beige */
   text-decoration: none;
   opacity: 0.8;
   transition: opacity 0.2s;
