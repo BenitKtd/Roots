@@ -252,6 +252,14 @@ header .wp-block-navigation-item__content[aria-current="page"]::after {
   box-shadow: none;
 }
 
+/* Mobile : le bouton du header garde son texte sur une ligne */
+@media (max-width: 600px) {
+  header .roots-btn-connexion .wp-block-button__link {
+    padding-inline: var(--wp--preset--spacing--md) !important; /* 16px au lieu de 2rem, réglés dans WordPress */
+    white-space: nowrap;
+  }
+}
+
 
 
 
