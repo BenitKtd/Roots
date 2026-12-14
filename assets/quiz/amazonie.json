@@ -1,0 +1,27 @@
+{
+  "titre": "Amazonie",
+  "seuil": 0.6,
+  "questions": [
+    {
+      "question": "Question test 1 : quelle est la bonne réponse ?",
+      "reponses": ["Réponse A (bonne)", "Réponse B", "Réponse C", "Réponse D"],
+      "bonne": 0,
+      "explication": "Explication test 1.",
+      "source": { "titre": "Source test 1", "url": "https://example.com" }
+    },
+    {
+      "question": "Question test 2 : quelle est la bonne réponse ?",
+      "reponses": ["Réponse A", "Réponse B (bonne)", "Réponse C", "Réponse D"],
+      "bonne": 1,
+      "explication": "Explication test 2.",
+      "source": { "titre": "Source test 2", "url": "https://example.com" }
+    },
+    {
+      "question": "Question test 3 : quelle est la bonne réponse ?",
+      "reponses": ["Réponse A", "Réponse B", "Réponse C (bonne)"],
+      "bonne": 2,
+      "explication": "Explication test 3.",
+      "source": { "titre": "Source test 3", "url": "https://example.com" }
+    }
+  ]
+}
