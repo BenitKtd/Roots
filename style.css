@@ -314,6 +314,11 @@ header .wp-block-navigation-item__content[aria-current="page"]::after {
   color: var(--wp--preset--color--background) !important;
 }
 
+/* Largeur de la carte : pas de réglage dans l'éditeur. Le centrage est fait par WordPress. */
+.wp-block-group.roots-quiz__carte {
+  max-width: 560px;
+}
+
 /* ===== Page À propos : carte qui chevauche la photo (convention BEM) =====
    Marche avec la composition « Roots – À propos », un bloc Rangée ou un bloc Colonnes :
    - bloc parent (Rangée / Colonnes)   -> classe roots-apropos
