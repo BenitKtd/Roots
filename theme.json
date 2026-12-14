@@ -296,5 +296,12 @@
         }
       }
     }
-  }
+  },
+  "customTemplates": [
+    {
+      "name": "quiz",
+      "title": "Quiz",
+      "postTypes": ["page"]
+    }
+  ]
 }
