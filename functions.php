@@ -13,6 +13,11 @@ add_action( 'wp_enqueue_scripts', function () {
 		array( 'strategy' => 'defer' ) );
 } );
 
+// Charger aussi style.css dans l'éditeur, pour voir le même rendu en modifiant les pages
+add_action( 'after_setup_theme', function () {
+  add_editor_style( 'style.css' );
+} );
+
 // Charger un CSS spécial pour les pages de connexion / inscription
 add_action( 'login_enqueue_scripts', function () {
 	wp_enqueue_style( 'roots-login',

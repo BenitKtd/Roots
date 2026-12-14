@@ -44,6 +44,36 @@
           "slug": "secondary-background",
           "color": "#606C38",
           "name": "Fond secondaire"
+        },
+        {
+          "slug": "custom-txt-bouton",
+          "color": "#FFFFFF",
+          "name": "Txt bouton"
+        },
+        {
+          "slug": "custom-color-1",
+          "color": "#606C38",
+          "name": "Bloc accueil"
+        },
+        {
+          "slug": "custom-color-2",
+          "color": "#B2C280",
+          "name": "Bloc accueil 2"
+        },
+        {
+          "slug": "custom-color-3",
+          "color": "#DDE3C4",
+          "name": "Vert pâle"
+        },
+        {
+          "slug": "custom-color-4",
+          "color": "#6B7A45",
+          "name": "Vert mousse"
+        },
+        {
+          "slug": "custom-color-5",
+          "color": "#2D3420",
+          "name": "Vert foncé"
         }
       ]
     },

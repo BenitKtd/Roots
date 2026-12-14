@@ -306,3 +306,310 @@ header .wp-block-navigation-item__content[aria-current="page"]::after {
 .roots-quiz-carte__bandeau h2 a { color: inherit; text-decoration: none; }
 .roots-quiz-carte__bandeau h2 a::after { content: ""; position: absolute; inset: 0; }
 .roots-quiz-carte .wp-block-cover__background { opacity: 0; }
+
+/* ===== Page À propos : carte qui chevauche la photo (convention BEM) =====
+   Marche avec la composition « Roots – À propos », un bloc Rangée ou un bloc Colonnes :
+   - bloc parent (Rangée / Colonnes)   -> classe roots-apropos
+   - groupe titre + texte (ou colonne)  -> classe roots-apropos__carte
+   - image (ou colonne de l'image)      -> classe roots-apropos__photo
+*/
+
+/* La grille : carte = colonnes 1-2, photo = colonnes 2-3 (elles se superposent sur la 2) */
+.roots-apropos,
+.wp-block-group.roots-apropos,
+.wp-block-columns.roots-apropos {
+  display: grid;
+  grid-template-columns: 31fr 17fr 52fr;
+  align-items: center;
+  gap: 0;
+  max-width: 900px !important; /* même si le bloc est en "Large" (alignwide) */
+  margin-inline: auto !important;
+  padding: 0 !important;
+}
+
+/* On annule les marges que WordPress ajoute entre les blocs */
+.roots-apropos > * { margin: 0 !important; }
+
+/* La photo (avec la classe, ou n'importe quelle image directement dans le bloc) */
+.roots-apropos__photo,
+.roots-apropos > .wp-block-image {
+  grid-column: 2 / 4;
+  grid-row: 1;
+}
+.roots-apropos__photo figure { margin: 0; }
+.roots-apropos__photo img,
+.roots-apropos > .wp-block-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  height: auto;
+  object-fit: cover;
+  border-radius: var(--wp--preset--border-radius--arrondi-md) !important;
+}
+
+/* La carte verte, au-dessus de la photo */
+.wp-block-group.roots-apropos__carte,
+.roots-apropos__carte {
+  grid-column: 1 / 3;
+  grid-row: 1;
+  z-index: 1;
+  background: var(--wp--preset--color--text);
+  color: var(--wp--preset--color--background);
+  padding: var(--wp--preset--spacing--1) var(--wp--preset--spacing--1) var(--wp--preset--spacing--2) !important;
+  border-radius: 1rem;
+}
+
+/* Le titre : Poppins gras (et pas Rubik Dirt comme les autres titres) */
+.roots-apropos__carte h2 {
+  max-width: none !important;
+  margin: 0 0 var(--wp--preset--spacing--md) !important;
+  font-family: var(--wp--preset--font-family--poppins);
+  font-size: var(--wp--preset--font-size--h-3) !important; /* le slug "h3" devient "h-3" */
+  padding: 0 !important;
+  font-weight: 700;
+  line-height: 1.1;
+  color: inherit;
+}
+.roots-apropos__carte p {
+  max-width: none !important;
+  margin: 0 !important;
+  font-size: var(--wp--preset--font-size--texte);
+  line-height: 1.55;
+  color: inherit;
+}
+
+/* Mobile : la photo en haut, la carte remonte un peu dessus */
+@media (max-width: 700px) {
+  .roots-apropos,
+  .wp-block-group.roots-apropos,
+  .wp-block-columns.roots-apropos {
+    display: flex;
+    flex-direction: column;
+  }
+  .roots-apropos__photo,
+  .roots-apropos > .wp-block-image { order: -1; width: 100%; }
+  .roots-apropos__carte {
+    position: relative;
+    margin: -60px 16px 0 !important;
+  }
+}
+
+
+/* ===== Page À propos : L'équipe (convention BEM) =====
+   Sur chaque ligne de membre (le groupe Rangée qui contient le nom, le rôle
+   et la description) -> classe roots-membre
+   Photo : un bloc Image placé en premier dans la ligne devient un rond.
+   Sans image, un rond « Photo » s'affiche à la place.
+*/
+
+/* La ligne : photo + nom/rôle à gauche, description à droite */
+.wp-block-group.roots-membre {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--wp--preset--spacing--lg);
+  padding: var(--wp--preset--spacing--md) 0 !important;
+}
+
+/* Le bloc nom + rôle prend la place libre, la description part à droite */
+.roots-membre > .wp-block-group { margin-right: auto !important; }
+
+/* La photo ronde */
+.roots-membre > .wp-block-image,
+.roots-membre:not(:has(img))::before {
+  flex: 0 0 70px;
+  width: 70px;
+  height: 70px;
+  margin: 0 !important;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.roots-membre > .wp-block-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* Le rond de remplacement tant qu'il n'y a pas de photo */
+.roots-membre:not(:has(img))::before {
+  content: "Photo";
+  display: grid;
+  place-items: center;
+  background: rgb(40 54 24 / 0.55);
+  color: var(--wp--preset--color--background);
+  font-size: .7rem;
+}
+
+/* Le prénom : Poppins gras (et pas Rubik Dirt) */
+.roots-membre h3 {
+  margin: 0 !important;
+  font-family: var(--wp--preset--font-family--poppins);
+  font-size: var(--wp--preset--font-size--h-3) !important;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Le rôle : petites capitales espacées */
+.roots-membre > .wp-block-group p {
+  margin: .2rem 0 0 !important;
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: rgb(254 250 224 / 0.7) !important;
+}
+
+/* La description à droite */
+.roots-membre > p {
+  margin: 0 !important;
+  max-width: 40ch;
+  color: rgb(254 250 224 / 0.85) !important;
+}
+
+/* Mobile : la description passe sous le nom */
+@media (max-width: 700px) {
+  .roots-membre > p { flex-basis: 100%; max-width: none; }
+}
+
+
+/* ===== Accueil : les 3 étapes autour de l'arbre (convention BEM) =====
+   Classes déjà posées dans l'éditeur :
+   roots-arbre (groupe parent) > roots-arbre__img (image) + roots-etapes (groupe des cartes)
+   > etape etape--1 / --2 / --3, avec etape__1 sur le paragraphe « Etape X »
+*/
+
+/* L'arbre et les cartes partagent la même case de grille : elles se posent dessus */
+.wp-block-group.roots-arbre {
+  display: grid;
+  max-width: 1200px !important;
+  margin-inline: auto !important;
+}
+.roots-arbre > * {
+  grid-area: 1 / 1;
+  margin: 0 !important;
+  max-width: none !important;
+}
+
+/* L'arbre, centré */
+.roots-arbre__img {
+  justify-self: center;
+  width: min(830px, 70%);
+}
+.roots-arbre__img img { width: 100%; height: auto; }
+
+/* Les cartes : 2 colonnes, le tronc passe dans l'espace du milieu */
+.wp-block-group.roots-etapes {
+  z-index: 1;
+  align-self: end;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 26%;
+  align-items: start;
+  padding: 0 0 var(--wp--preset--spacing--3) !important; /* garde de la place au-dessus du footer */
+  counter-reset: etape;
+}
+
+/* Placement en zigzag : 1 à gauche, 2 à droite un peu plus bas, 3 à gauche */
+.etape--1 { grid-column: 1; grid-row: 1; }
+.etape--2 { grid-column: 2; grid-row: 1; margin-top: 7.5rem !important; }
+.etape--3 { grid-column: 1; grid-row: 2; margin-top: 1.5rem !important; }
+
+/* La carte : pastille + titre sur la 1re ligne, texte en dessous */
+.wp-block-group.etape {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: var(--wp--preset--spacing--md);
+  width: 100%;
+  max-width: none !important;
+  box-sizing: border-box;
+  padding: var(--wp--preset--spacing--lg) var(--wp--preset--spacing--1) !important;
+  border-radius: 1rem !important;
+  background: var(--wp--preset--color--text) !important;
+  counter-increment: etape;
+}
+.etape > * {
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* La pastille « 01 » : le texte « Etape 1 » reste lisible par les lecteurs d'écran */
+.etape .etape__1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1 !important;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--wp--preset--color--secondary-background);
+  font-size: 0 !important;
+}
+.etape .etape__1::before {
+  content: counter(etape, decimal-leading-zero);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--wp--preset--color--background);
+  line-height: 1;
+  transform: translateY(0.06em); /* Poppins est dessinée un peu haut : on recentre à l'œil */
+}
+
+/* Le titre */
+.etape h5 {
+  font-family: var(--wp--preset--font-family--poppins);
+  font-size: var(--wp--preset--font-size--h-3) !important;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--wp--preset--color--background) !important;
+}
+
+/* Le texte */
+.etape h5 + p {
+  grid-column: 1 / -1;
+  margin-top: var(--wp--preset--spacing--md) !important;
+  font-size: 1rem !important;
+  font-weight: 400 !important;
+  color: var(--wp--preset--color--background) !important;
+}
+
+/* Les petits traits entre les cartes et le tronc */
+.etape::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 4.5rem;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--wp--preset--color--text);
+}
+.etape--1::after,
+.etape--3::after { right: -6rem; }
+.etape--2::after { left: -3.5rem; width: 2.5rem; }
+
+/* Le pied du tronc touche le footer (uniquement sur une page qui contient l'arbre) */
+main:has(.roots-arbre) { margin-bottom: 0 !important; }
+main:has(.roots-arbre) > .wp-block-group { padding-bottom: 0 !important; }
+/* Le footer passe par-dessus le pied du tronc : on ne voit plus la base irrégulière */
+.wp-site-blocks:has(.roots-arbre) > .wp-block-template-part:last-child {
+  margin-block-start: 0 !important;
+  position: relative;
+  z-index: 2;
+}
+.wp-block-group.roots-arbre { margin-bottom: -40px !important; padding-bottom: 0 !important; }
+.roots-arbre__img img { vertical-align: bottom; }
+
+/* Tablette et mobile : l'arbre en haut, les cartes empilées dessous, sans traits */
+@media (max-width: 900px) {
+  .wp-block-group.roots-arbre { display: block; }
+  .wp-block-group.roots-etapes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wp--preset--spacing--md);
+    padding: var(--wp--preset--spacing--lg) var(--wp--preset--spacing--md) !important;
+  }
+  .etape--2, .etape--3 { margin-top: 0 !important; }
+  .etape::after { display: none; }
+}
