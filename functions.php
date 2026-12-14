@@ -56,3 +56,6 @@ add_filter( 'login_form_defaults', function ( $args ) {
 add_filter( 'show_admin_bar', function ( $afficher ) {
 	return current_user_can( 'edit_posts' ) ? $afficher : false;
 } );
+
+// Le quiz : code court [roots_quiz] (voir inc/quiz.php)
+require get_stylesheet_directory() . '/inc/quiz.php';
