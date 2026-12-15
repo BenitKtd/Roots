@@ -21,8 +21,9 @@ add_shortcode( 'roots_quiz', function ( $atts ) {
 		wp_enqueue_script( 'roots-reussite', get_stylesheet_directory_uri() . '/assets/js/reussite.js',
 			array(), roots_version( '/assets/js/reussite.js' ), array( 'strategy' => 'defer' ) );
 		wp_add_inline_script( 'roots-reussite', 'window.rootsReussite = ' . wp_json_encode( array(
-			'url'   => rest_url( 'roots/v1/reussite' ),
-			'nonce' => wp_create_nonce( 'wp_rest' ), // prouve que la demande vient bien du membre connecté
+			'url'    => rest_url( 'roots/v1/reussite' ),
+			'nonce'  => wp_create_nonce( 'wp_rest' ), // prouve que la demande vient bien du membre connecté
+			'profil' => roots_lien_profil(),          // la page où l'arbre pousse (bouton « Voir mon arbre »)
 		) ) . ';', 'before' );
 	}
 

@@ -65,6 +65,16 @@ function roots_lien_quiz( $foret ) {
 	return $liens[ $foret ];
 }
 
+// L'adresse de la page Profil : la page qui contient [roots_arbre] (pour le bouton « Voir mon arbre » du quiz)
+function roots_lien_profil() {
+	global $wpdb;
+	$id = $wpdb->get_var( $wpdb->prepare(
+		"SELECT ID FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_type = 'page' AND post_content LIKE %s LIMIT 1",
+		'%' . $wpdb->esc_like( 'roots_arbre' ) . '%'
+	) );
+	return $id ? get_permalink( $id ) : home_url( '/profil/' );
+}
+
 // Le CSS et le JS du profil, chargés seulement quand la page en a besoin
 function roots_profil_assets() {
 	wp_enqueue_style( 'roots-profil', get_stylesheet_directory_uri() . '/assets/css/profil.css',
