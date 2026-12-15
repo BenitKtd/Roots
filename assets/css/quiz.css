@@ -130,7 +130,8 @@
   text-align: center;
 }
 .roots-quiz__message { margin: var(--wp--preset--spacing--sm) 0 var(--wp--preset--spacing--md); text-align: center; }
-.roots-quiz .roots-quiz__partager { justify-content: center; } /* les boutons WordPress, centrés */
+.roots-quiz__carte .roots-quiz__partager { display: none; } /* cachés pendant le quiz (évite un flash au chargement) */
+.roots-quiz .roots-quiz__partager { display: flex; justify-content: center; } /* visibles et centrés sur l'écran de fin */
 .roots-quiz__rejouer {
   display: block;
   min-height: 44px;
