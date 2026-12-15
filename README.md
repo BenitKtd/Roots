@@ -27,6 +27,6 @@ L'arbre pousse avec les quiz réussis du mois (0 à 6 → Graine … Arbre compl
 - Chaque image de biome, *Avancé › Classe(s) CSS supplémentaire(s)* : `roots-biome roots-biome--amazonie` (`--borneo`, `--nouvelle-guinee`, `--taiga-siberienne`, `--mangroves`, `--bassin-du-congo`).
 - Bouton Continuer : classe `roots-continuer` (il mène au prochain biome à faire).
 
-**Enregistrement :** à la fin d'un quiz réussi, `quiz.js` envoie l'évènement `roots:quiz-fini`, et `assets/js/reussite.js` l'enregistre dans le profil du membre connecté (méta `roots_reussites`, par mois).
+**Enregistrement :** sur une page `[roots_quiz]`, `assets/js/reussite.js` repère l'écran de fin, compte les bonnes réponses et, si le quiz est réussi, l'enregistre dans le profil du membre connecté (méta `roots_reussites`, par mois). Les fichiers du quiz (`quiz.php`, `quiz.js`) ne sont pas modifiés.
 
 **Tester un stade :** connecté en admin, ajouter `?etape=3` à l'adresse de la page profil.

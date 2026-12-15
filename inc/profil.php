@@ -13,6 +13,13 @@
    Pour tester un stade sans faire les quiz (équipe connectée seulement) : ajouter ?etape=3 à l'adresse.
 */
 
+// Au cas où functions.php ne l'a pas : la version d'un fichier = sa date de modification
+if ( ! function_exists( 'roots_version' ) ) {
+	function roots_version( $fichier ) {
+		return filemtime( get_stylesheet_directory() . $fichier );
+	}
+}
+
 // Les 6 biomes, dans l'ordre de la page. La clé = le nom du fichier assets/quiz/<clé>.json
 function roots_biomes() {
 	return array(
@@ -170,6 +177,22 @@ add_filter( 'render_block', function ( $html, $bloc ) {
 }, 10, 2 );
 
 /* ---------- Enregistrer un quiz réussi ---------- */
+
+// Sur une page de quiz ([roots_quiz] de Benit), un membre connecté reçoit reussite.js,
+// qui repère l'écran de fin du quiz et envoie le biome réussi. Les fichiers du quiz ne sont pas modifiés.
+add_filter( 'do_shortcode_tag', function ( $html, $code ) {
+	if ( 'roots_quiz' === $code && '' !== $html && is_user_logged_in() ) {
+		wp_enqueue_script( 'roots-reussite', get_stylesheet_directory_uri() . '/assets/js/reussite.js',
+			array(), roots_version( '/assets/js/reussite.js' ), array( 'strategy' => 'defer' ) );
+		if ( ! wp_scripts()->get_data( 'roots-reussite', 'before' ) ) {
+			wp_add_inline_script( 'roots-reussite', 'window.rootsReussite = ' . wp_json_encode( array(
+				'url'   => rest_url( 'roots/v1/reussite' ),
+				'nonce' => wp_create_nonce( 'wp_rest' ), // prouve que la demande vient bien du membre connecté
+			) ) . ';', 'before' );
+		}
+	}
+	return $html;
+}, 10, 2 );
 
 // Adresse appelée par le quiz à la fin : POST /wp-json/roots/v1/reussite avec { foret: "amazonie" }
 add_action( 'rest_api_init', function () {
