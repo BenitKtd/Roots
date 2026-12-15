@@ -637,14 +637,16 @@ main:has(.roots-arbre) > .wp-block-group { padding-bottom: 0 !important; }
 
 /* ===== PAGE CONTACT : formulaire Contact Form 7 (même style que la pop-up) ===== */
 
-/* La carte : vert forêt, texte beige, comme la boîte de la pop-up */
-.wp-block-group.roots-contact {
-  background: var(--wp--preset--color--text);
-  color: var(--wp--preset--color--background);
+/* La carte : vert forêt, texte beige, comme la boîte de la pop-up.
+   Elle est sur le formulaire (.wpcf7) et pas sur le bloc Groupe : le Groupe garde la largeur
+   de la colonne de texte, donc la carte reste alignée avec le texte sur tous les écrans */
+.roots-contact .wpcf7 {
+  box-sizing: border-box;
   max-width: 40rem;
-  margin-left: 0 !important; /* WordPress centre les blocs : on aligne la carte à gauche, avec le texte */
   padding: var(--wp--preset--spacing--lg);
   border-radius: var(--wp--preset--border-radius--doux-md);
+  background: var(--wp--preset--color--text);
+  color: var(--wp--preset--color--background);
 }
 
 /* Les champs : blancs, sans bordure, coins arrondis */
