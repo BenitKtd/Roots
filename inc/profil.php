@@ -6,6 +6,8 @@
      [roots_progression]  « 1 / 6 quiz réussis », la barre et le prochain stade
      [roots_mois]         le mois en cours (ex. « janvier »), pour « Biomes de [roots_mois] »
    Classes à ajouter dans l'éditeur (Avancé > Classe(s) CSS supplémentaire(s)) :
+     sur le titre du stade : roots-stade (le texte du titre est remplacé, pas besoin de crochets)
+     sur le titre des biomes : roots-mois (devient « Biomes de décembre », etc.)
      sur chaque image de biome : roots-biome roots-biome--amazonie (ou --borneo, etc.)
      sur le bouton Continuer : roots-continuer
    Pour tester un stade sans faire les quiz (équipe connectée seulement) : ajouter ?etape=3 à l'adresse.
@@ -142,6 +144,16 @@ add_filter( 'render_block', function ( $html, $bloc ) {
 			$apres = $coche . $etat . '</a>';
 		}
 		return preg_replace( '/(<img[^>]*>)/', $avant . '$1' . $apres, $html, 1 );
+	}
+
+	// Les titres remplis tout seuls (sans crochets) : classe roots-stade ou roots-mois sur un titre
+	if ( 'core/heading' === $bloc['blockName'] && preg_match( '/\broots-(stade|mois)\b/', $classes, $m ) ) {
+		if ( 'stade' === $m[1] ) {
+			$texte = roots_stades()[ count( roots_reussis() ) ];  // ex. « Jeune pousse »
+		} else {
+			$texte = 'Biomes de ' . wp_date( 'F' );                // ex. « Biomes de décembre »
+		}
+		return preg_replace( '/(<h[1-6][^>]*>).*?(<\/h[1-6]>)/s', '${1}' . esc_html( $texte ) . '${2}', $html, 1 );
 	}
 
 	// Le bouton Continuer : il mène au premier biome pas encore réussi

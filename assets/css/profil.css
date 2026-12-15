@@ -83,11 +83,28 @@
 .roots-progression__texte b { font-weight: 700; }
 
 /* ---------- Les biomes : images avec la classe roots-biome roots-biome--<nom> ---------- */
+.wp-block-image.roots-biome {
+  text-align: center;
+}
+/* La photo devient un cercle, quel que soit son format d'origine */
 .roots-biome__media {
   position: relative;
   display: block;
+  width: min(100%, 240px);
+  margin-inline: auto;
+  border-radius: 50%;
 }
-.roots-biome img { transition: filter 0.3s, opacity 0.3s; }
+.wp-block-image.roots-biome img {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1 !important;
+  object-fit: cover;
+  border-radius: 50%;
+  transition: filter 0.3s, opacity 0.3s, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.roots-biome__media:hover img { transform: scale(1.04); }
+.wp-block-image.roots-biome figcaption { margin-top: 1.2rem; }
 
 /* Pas encore fait : en gris, entouré de pointillés (fixes) */
 .roots-biome.is-a-faire img {
@@ -97,8 +114,9 @@
 .roots-biome.is-a-faire .roots-biome__media::after {
   content: "";
   position: absolute;
-  inset: -7px;
+  inset: -9px;
   border: 2px dashed var(--wp--preset--color--text, #283618);
+  border-radius: 50%;
   pointer-events: none;
 }
 .roots-biome.is-a-faire .roots-biome__media:hover img,
@@ -110,8 +128,8 @@
 /* Réussi : la coche dans le coin */
 .roots-biome__coche {
   position: absolute;
-  right: -10px;
-  bottom: -10px;
+  right: 4%;
+  bottom: 4%;
   display: grid;
   place-items: center;
   width: 52px;
