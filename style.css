@@ -634,3 +634,75 @@ main:has(.roots-arbre) > .wp-block-group { padding-bottom: 0 !important; }
   .etape--2, .etape--3 { margin-top: 0 !important; }
   .etape::after { display: none; }
 }
+
+/* ===== PAGE CONTACT : formulaire Contact Form 7 (même style que la pop-up) ===== */
+
+/* La carte : vert forêt, texte beige, comme la boîte de la pop-up */
+.wp-block-group.roots-contact {
+  background: var(--wp--preset--color--text);
+  color: var(--wp--preset--color--background);
+  max-width: 40rem;
+  margin-left: 0 !important; /* WordPress centre les blocs : on aligne la carte à gauche, avec le texte */
+  padding: var(--wp--preset--spacing--lg);
+  border-radius: var(--wp--preset--border-radius--doux-md);
+}
+
+/* Les champs : blancs, sans bordure, coins arrondis */
+.roots-contact input[type="email"],
+.roots-contact input[type="text"],
+.roots-contact textarea {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: var(--wp--preset--spacing--sm);
+  padding: var(--wp--preset--spacing--sm) var(--wp--preset--spacing--md);
+  border: none;
+  border-radius: var(--wp--preset--border-radius--doux-sm);
+  background: var(--wp--preset--color--custom-txt-bouton);
+  color: var(--wp--preset--color--text);
+  font: inherit;
+}
+
+/* Le bouton « Envoyer » : ocre, comme « Connexion » */
+.roots-contact input[type="submit"] {
+  width: 100%;
+  padding: var(--wp--preset--spacing--sm) var(--wp--preset--spacing--md);
+  border: none;
+  border-radius: var(--wp--preset--border-radius--pill);
+  background: var(--wp--preset--color--button);
+  color: var(--wp--preset--color--text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--wp--preset--color--button-shadow);
+  transition: transform .12s, box-shadow .12s;
+}
+.roots-contact input[type="submit"]:active {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+
+/* Contour visible au clavier (accessibilité) */
+.roots-contact input:focus-visible,
+.roots-contact textarea:focus-visible {
+  outline: 2px solid var(--wp--preset--color--button);
+  outline-offset: 2px;
+}
+
+/* Messages d'erreur et de réponse : beige et gras, lisibles sur le vert */
+.roots-contact .wpcf7-not-valid-tip,
+.roots-contact .wpcf7-response-output {
+  color: var(--wp--preset--color--background);
+  font-weight: 700;
+}
+
+/* Le message sous le bouton : sans cadre, aligné sur les champs */
+.roots-contact .wpcf7 form .wpcf7-response-output {
+  margin: var(--wp--preset--spacing--md) 0 0;
+  padding: 0;
+  border: none;
+}
+
+/* Si le visiteur demande moins d'animations, le bouton ne s'enfonce plus */
+@media (prefers-reduced-motion: reduce) {
+  .roots-contact input[type="submit"] { transition: none; }
+}
