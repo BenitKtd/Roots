@@ -30,13 +30,35 @@ document.querySelectorAll('.roots-quiz').forEach(async (quiz) => {
     if (!total || justes / total < seuil) return; // pas réussi : rien à enregistrer
 
     try {
-      await fetch(window.rootsReussite.url, {
+      const reponse = await fetch(window.rootsReussite.url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': window.rootsReussite.nonce },
         body: JSON.stringify({ foret }),
       });
+      if (reponse.ok) ajouterBoutonProfil(quiz); // enregistré : l'arbre a bien grandi, on peut aller le voir
     } catch (erreur) {
       console.warn('ROOTS : le quiz réussi n’a pas pu être enregistré.', erreur);
     }
   }).observe(quiz, { childList: true, subtree: true });
 });
+
+// Le bouton « Voir mon arbre », à côté de « Partager mon résultat » et « Faire un autre quiz »
+function ajouterBoutonProfil(quiz) {
+  if (!window.rootsReussite.profil) return;
+  if (!quiz.querySelector('.roots-quiz__score')) return; // on a déjà cliqué sur Rejouer
+  if (quiz.querySelector('.roots-voir-arbre')) return;   // le bouton est déjà là
+
+  // Mêmes classes que les boutons WordPress : même style, sans CSS en plus
+  const bouton = document.createElement('div');
+  bouton.className = 'wp-block-button roots-btn-connexion roots-voir-arbre';
+  const lien = document.createElement('a');
+  lien.className = 'wp-block-button__link wp-element-button';
+  lien.href = window.rootsReussite.profil;
+  lien.textContent = 'Voir mon arbre';
+  bouton.append(lien);
+
+  // En premier dans la rangée de boutons, sinon juste avant « Rejouer »
+  const rangee = quiz.querySelector('.roots-quiz__partager');
+  if (rangee) rangee.prepend(bouton);
+  else quiz.querySelector('.roots-quiz__rejouer')?.before(bouton);
+}
