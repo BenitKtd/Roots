@@ -59,3 +59,6 @@ add_filter( 'show_admin_bar', function ( $afficher ) {
 
 // Le quiz : code court [roots_quiz] (voir inc/quiz.php)
 require get_stylesheet_directory() . '/inc/quiz.php';
+
+// La page profil : codes courts [roots_arbre], [roots_stade], [roots_progression], [roots_mois] (voir inc/profil.php)
+require get_stylesheet_directory() . '/inc/profil.php';
