@@ -112,6 +112,12 @@ document.querySelectorAll('.roots-quiz').forEach(async (quiz) => {
     quiz.replaceChildren();
     const reussi = score / questions.length >= donnees.seuil;
 
+    // Prévient le reste du site que le quiz est fini (reussite.js l'enregistre pour le profil)
+    quiz.dispatchEvent(new CustomEvent('roots:quiz-fini', {
+      bubbles: true,
+      detail: { foret: quiz.dataset.foret, reussi, score },
+    }));
+
     // L'arbre viendra plus tard : pour l'instant, une pousse
     const arbre = creer('div', 'roots-quiz__arbre', '🌱');
     arbre.setAttribute('aria-hidden', 'true'); // décoratif : le lecteur d'écran l'ignore

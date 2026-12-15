@@ -1,0 +1,206 @@
+/* ===== Page profil (voir inc/profil.php et assets/js/profil.js) =====
+   Les animations ne se jouent qu'une fois, à l'ouverture : l'arbre pousse, la dernière coche se tamponne,
+   puis plus rien ne bouge. La barre de progression n'est pas animée. */
+
+/* ---------- L'arbre : [roots_arbre], dans le grand groupe vert ---------- */
+.roots-arbre-profil {
+  --rp-olive: #a7a36c;
+  --rp-olive-fonce: #7f7c4c;
+  --rp-olive-clair: #c9c48a;
+  --rp-rouille: #d4803f;
+  --rp-brun: #6b3f24;
+  --rp-ecorce: #5a3320;
+  --rp-branche: #9a5a2c;
+  --rp-orange: var(--wp--preset--color--button, #dda15e);
+  --rp-creme: var(--wp--preset--color--background, #fefae0);
+  position: relative;
+  width: 100%;
+  height: clamp(300px, 34vw, 440px);
+  margin: 0 auto;
+}
+.roots-arbre-profil svg {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(560px, 100%);
+  height: 100%;
+  transform: translateX(-50%);
+  overflow: visible;
+}
+
+/* Le badge « Étape 1/6 », comme un tampon */
+.roots-arbre-profil__badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--wp--preset--color--button, #dda15e);
+  color: var(--wp--preset--color--text, #283618);
+  border: 3px dashed var(--wp--preset--color--text, #283618);
+  outline: 3px solid var(--wp--preset--color--button, #dda15e);
+  font-family: var(--wp--preset--font-family--poppins, Poppins, sans-serif);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1.15;
+  text-align: center;
+  transform: rotate(-12deg);
+}
+.roots-arbre-profil__badge b {
+  display: block;
+  font-family: var(--wp--preset--font-family--rubik-dirt, 'Rubik Dirt', sans-serif);
+  font-weight: 400;
+  font-size: 1.4rem;
+  letter-spacing: 0;
+}
+
+/* ---------- La progression : [roots_progression] ---------- */
+.roots-progression__barre {
+  height: 16px;
+  border-radius: 999px;
+  background: #f1e8cc;
+  border: 2px solid var(--wp--preset--color--text, #283618);
+  overflow: hidden;
+}
+.roots-progression__barre span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: repeating-linear-gradient(-45deg, var(--wp--preset--color--text, #283618) 0 10px, #3a4d2b 10px 20px);
+}
+.roots-progression__texte {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 0.6rem 0 0 !important;
+}
+.roots-progression__texte b { font-weight: 700; }
+
+/* ---------- Les biomes : images avec la classe roots-biome roots-biome--<nom> ---------- */
+.wp-block-image.roots-biome {
+  text-align: center;
+}
+/* La photo devient un cercle, quel que soit son format d'origine */
+.roots-biome__media {
+  position: relative;
+  display: block;
+  width: min(100%, 240px);
+  margin-inline: auto;
+  border-radius: 50%;
+}
+.wp-block-image.roots-biome img {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1 !important;
+  object-fit: cover;
+  border-radius: 50%;
+  transition: filter 0.3s, opacity 0.3s, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.roots-biome__media:hover img { transform: scale(1.04); }
+.wp-block-image.roots-biome figcaption { margin-top: 1.2rem; }
+
+/* Pas encore fait : en gris, entouré de pointillés (fixes) */
+.roots-biome.is-a-faire img {
+  filter: grayscale(1) contrast(0.85);
+  opacity: 0.55;
+}
+.roots-biome.is-a-faire .roots-biome__media::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border: 2px dashed var(--wp--preset--color--text, #283618);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.roots-biome.is-a-faire .roots-biome__media:hover img,
+.roots-biome.is-a-faire .roots-biome__media:focus-visible img {
+  filter: grayscale(0.2);
+  opacity: 0.9;
+}
+
+/* Réussi : la coche dans le coin */
+.roots-biome__coche {
+  position: absolute;
+  right: 4%;
+  bottom: 4%;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--wp--preset--color--text, #283618);
+  border: 4px solid var(--wp--preset--color--background, #fefae0);
+}
+.roots-biome__coche svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: var(--wp--preset--color--button, #dda15e);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 30;
+}
+
+/* ---------- Animations d'ouverture (une seule fois) ---------- */
+.roots-arbre-profil .rp-tronc,
+.roots-arbre-profil .rp-couronne { transform-box: fill-box; transform-origin: 50% 100%; }
+.roots-arbre-profil .rp-tache,
+.roots-arbre-profil .rp-fruit { transform-box: fill-box; transform-origin: 50% 50%; }
+.roots-arbre-profil .rp-feuille { transform-box: fill-box; }
+.roots-arbre-profil .rp-feuille.g { transform-origin: 100% 70%; }
+.roots-arbre-profil .rp-feuille.d { transform-origin: 0% 70%; }
+.roots-arbre-profil .rp-trace { stroke-dasharray: 1; stroke-dashoffset: 0; }
+
+.roots-profil-anime .rp-trace   { animation: rp-trace 0.9s var(--rp-sortie) both; animation-delay: calc(0.2s + var(--i, 0) * 0.08s); }
+.roots-profil-anime .rp-tronc   { animation: rp-pousse 1.1s var(--rp-sortie) 0.1s both; }
+.roots-profil-anime .rp-couronne { animation: rp-couronne 1s var(--rp-rebond) 0.9s both; }
+.roots-profil-anime .rp-tache   { animation: rp-apparait 0.45s var(--rp-rebond) both; animation-delay: calc(1.2s + var(--i) * 0.025s); }
+.roots-profil-anime .rp-feuille { animation: rp-apparait 0.6s var(--rp-rebond) both; animation-delay: calc(0.7s + var(--i) * 0.15s); }
+.roots-profil-anime .rp-fruit   { animation: rp-apparait 0.5s var(--rp-rebond) both; animation-delay: calc(2.4s + var(--i) * 0.1s); }
+.roots-profil-anime .roots-arbre-profil__badge { animation: rp-tampon 0.6s var(--rp-sortie) 1.8s both; }
+.roots-profil-anime .roots-biome.is-nouveau .roots-biome__coche { animation: rp-tampon-coche 0.55s var(--rp-sortie) 1.4s both; }
+.roots-profil-anime .roots-biome.is-nouveau .roots-biome__coche path { animation: rp-coche 0.4s ease-out 1.7s both; }
+
+:root {
+  --rp-sortie: cubic-bezier(0.22, 1, 0.36, 1);
+  --rp-rebond: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes rp-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes rp-pousse { from { transform: scaleY(0); } }
+@keyframes rp-couronne { from { transform: scale(0.15, 0.05); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes rp-apparait { from { transform: scale(0); opacity: 0; } }
+@keyframes rp-tampon {
+  0% { transform: scale(2.4) rotate(-40deg); opacity: 0; }
+  60% { transform: scale(0.9) rotate(-6deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-12deg); }
+}
+@keyframes rp-tampon-coche {
+  0% { transform: scale(2.2) rotate(-25deg); opacity: 0; }
+  60% { transform: scale(0.9) rotate(4deg); opacity: 1; }
+  100% { transform: none; }
+}
+@keyframes rp-coche { from { stroke-dashoffset: 30; } to { stroke-dashoffset: 0; } }
+
+/* Mobile */
+@media (max-width: 700px) {
+  .roots-arbre-profil__badge { width: 64px; height: 64px; font-size: 0.52rem; }
+  .roots-arbre-profil__badge b { font-size: 1.1rem; }
+  .roots-biome__coche { width: 42px; height: 42px; }
+}
+
+/* Les personnes qui ont demandé moins de mouvements voient directement le résultat */
+@media (prefers-reduced-motion: reduce) {
+  .roots-profil-anime .roots-arbre-profil *,
+  .roots-profil-anime .roots-arbre-profil__badge,
+  .roots-profil-anime .roots-biome__coche,
+  .roots-profil-anime .roots-biome__coche path { animation: none !important; }
+}

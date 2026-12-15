@@ -16,7 +16,17 @@ add_shortcode( 'roots_quiz', function ( $atts ) {
 	wp_enqueue_script( 'roots-quiz', get_stylesheet_directory_uri() . '/assets/js/quiz.js',
 		array(), roots_version( '/assets/js/quiz.js' ), array( 'strategy' => 'defer' ) );
 
-	// La boîte vide, avec l'adresse du fichier de questions
+	// Membre connecté : un quiz réussi est enregistré pour faire pousser son arbre (voir inc/profil.php)
+	if ( is_user_logged_in() ) {
+		wp_enqueue_script( 'roots-reussite', get_stylesheet_directory_uri() . '/assets/js/reussite.js',
+			array(), roots_version( '/assets/js/reussite.js' ), array( 'strategy' => 'defer' ) );
+		wp_add_inline_script( 'roots-reussite', 'window.rootsReussite = ' . wp_json_encode( array(
+			'url'   => rest_url( 'roots/v1/reussite' ),
+			'nonce' => wp_create_nonce( 'wp_rest' ), // prouve que la demande vient bien du membre connecté
+		) ) . ';', 'before' );
+	}
+
+	// La boîte vide, avec l'adresse du fichier de questions et le nom de la forêt
 	$url = get_stylesheet_directory_uri() . $fichier . '?ver=' . roots_version( $fichier );
-	return '<div class="roots-quiz" data-questions="' . esc_url( $url ) . '"></div>';
+	return '<div class="roots-quiz" data-foret="' . esc_attr( $foret ) . '" data-questions="' . esc_url( $url ) . '"></div>';
 } );
