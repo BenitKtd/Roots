@@ -260,8 +260,13 @@ header .wp-block-navigation-item__content[aria-current="page"]::after {
   }
 }
 
-
-
+/* Header : un seul bouton à droite.
+   Visiteur → « Connexion » (ouvre la pop-up) ; membre connecté → « Profil ».
+   WordPress ajoute la classe logged-in sur <body> quand on est connecté. */
+body:not(.logged-in) header .roots-btn-profil,
+body.logged-in header .roots-btn-connexion:not(.roots-btn-profil) {
+  display: none;
+}
 
 /* ===== Page Quiz : cartes forêt (convention BEM) ===== */
 
