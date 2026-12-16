@@ -655,6 +655,8 @@ main:has(.roots-arbre) > .wp-block-group { padding-bottom: 0 !important; }
 .roots-etapes .ecologis__carte {
   position: relative;
   display: block;
+  width: 100%;
+  box-sizing: border-box;
   padding: var(--wp--preset--spacing--lg) var(--wp--preset--spacing--1);
   border-radius: 1rem;
   background: var(--wp--preset--color--text);
@@ -704,10 +706,20 @@ main:has(.roots-arbre) > .wp-block-group { padding-bottom: 0 !important; }
 .roots-etapes .ecologis__carte:nth-of-type(3)::after { right: -6rem; }
 .roots-etapes .ecologis__carte:nth-of-type(2)::after { left: -3.5rem; width: 2.5rem; }
 
+/* Le bouton « Voir toutes les phrases » : à droite, en face de la 3e carte */
+.roots-etapes > .wp-block-buttons {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: center;
+  justify-content: center;
+  margin-top: 1.5rem !important;
+}
+
 /* Tablette et mobile : cartes empilées sous l'arbre, sans traits */
 @media (max-width: 900px) {
   .roots-etapes .ecologis__carte { margin-top: 0 !important; }
   .roots-etapes .ecologis__carte::after { display: none; }
+  .roots-etapes > .wp-block-buttons { margin-top: 0 !important; margin-bottom: var(--wp--preset--spacing--lg) !important; }
 }
 
 /* ===== PAGE CONTACT : formulaire Contact Form 7 (même style que la pop-up) ===== */
