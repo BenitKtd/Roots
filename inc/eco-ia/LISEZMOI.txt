@@ -1,0 +1,12 @@
+EXTENSION ECO IA : VERSION ÉTUDIANT·ES
+
+1. WordPress › Extensions › Ajouter › Téléverser une extension : choisissez eco-ia.zip, puis Activer.
+2. Réglages › Eco IA : choisissez votre fonctionnalité (Coach sans champ libre, Coach avec champ libre,
+   Chatbot, Assistant ou Caméra), puis « Enregistrer ce choix ».
+   L'extension crée seulement la page de votre fonctionnalité, en brouillon, avec son code court
+   (pour l'Assistant : aussi le menu des textes reçus et la page des textes relus).
+3. Remplissez vos tableurs (fournis à part, vides), enregistrez-les en CSV, importez-les dans Réglages › Eco IA.
+4. Réglez les textes, puis publiez votre page quand elle est prête.
+
+Version simulée par défaut : aucun appel à l'IA tant que vous ne choisissez pas la version connectée.
+La clé d'API se saisit dans Réglages › Connecteurs, jamais dans le code.

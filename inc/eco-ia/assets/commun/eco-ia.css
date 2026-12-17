@@ -1,0 +1,405 @@
+/* Eco IA : mise en forme sobre des pages des fonctionnalités, qui reprend les couleurs du thème. */
+
+.ecologis {
+	--eco-vert: #2f6b3a;
+	--eco-orange: #b4540a;
+	--eco-rouge: #a3261f;
+	--eco-gris: #5c5c5c;
+	--eco-fond: rgba( 0, 0, 0, 0.035 );
+	max-width: 46rem;
+}
+
+.ecologis input,
+.ecologis select,
+.ecologis textarea {
+	font-size: 16px; /* en dessous, certains téléphones zooment tout seuls */
+	font-family: inherit;
+}
+
+.ecologis button,
+.ecologis__bouton {
+	font: inherit;
+	min-height: 44px;
+	padding: 0.5em 1.1em;
+	border: 2px solid currentColor;
+	border-radius: 999px;
+	background: var( --wp--preset--color--contrast, #111 );
+	color: var( --wp--preset--color--base, #fff );
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+}
+
+.ecologis button:disabled {
+	opacity: 0.55;
+	cursor: wait;
+}
+
+.ecologis button:focus-visible,
+.ecologis__bouton:focus-within,
+.ecologis a:focus-visible {
+	outline: 3px solid var( --eco-orange );
+	outline-offset: 2px;
+}
+
+.ecologis .ecologis__secondaire {
+	background: transparent;
+	color: inherit;
+}
+
+.ecologis .ecologis__lien {
+	background: none;
+	border: 0;
+	padding: 0;
+	min-height: 0;
+	color: var( --eco-vert );
+	text-decoration: underline;
+}
+
+.ecologis__version {
+	display: inline-block;
+	font-size: 0.85em;
+	padding: 0.2em 0.7em;
+	border-radius: 999px;
+	background: var( --eco-fond );
+}
+
+.ecologis__mention,
+.ecologis__rappel,
+.ecologis__petit {
+	font-size: 0.9em;
+	color: var( --eco-gris );
+}
+
+.ecologis__question,
+.ecologis__champ {
+	display: block;
+	border: 0;
+	padding: 0;
+	margin: 0 0 1.2em;
+}
+
+.ecologis__question legend {
+	font-weight: 600;
+	margin-bottom: 0.4em;
+}
+
+.ecologis__question label {
+	display: block;
+	padding: 0.25em 0;
+}
+
+.ecologis__champ textarea,
+.ecologis__champ input[type="text"],
+.ecologis__champ select,
+.ecologis__suggestion {
+	display: block;
+	width: 100%;
+	margin-top: 0.3em;
+	box-sizing: border-box;
+}
+
+.ecologis__compteur,
+.ecologis__rappel {
+	display: block;
+}
+
+.ecologis__message {
+	padding: 0.7em 1em;
+	border-radius: 0.4em;
+	background: var( --eco-fond );
+}
+
+.ecologis__question--manque {
+	outline: 2px solid var( --eco-rouge );
+	outline-offset: 0.4em;
+	border-radius: 0.2em;
+}
+
+.ecologis .ecologis__champ textarea.ecologis__champ--refuse,
+.ecologis .ecologis__champ select.ecologis__champ--refuse,
+.ecologis .ecologis__champ input.ecologis__champ--refuse {
+	border: 2px solid var( --eco-rouge );
+	outline-color: var( --eco-rouge );
+}
+
+.ecologis__photo--refusee {
+	padding: 0.6em;
+	border: 2px solid var( --eco-rouge );
+	border-radius: 0.4em;
+}
+
+.ecologis__erreurs:not( :empty ) {
+	margin: 0 0 1em;
+}
+
+.ecologis__erreur-champ {
+	display: block;
+	margin-top: 0.3em;
+	color: var( --eco-rouge );
+	font-weight: 600;
+}
+
+.ecologis__message--erreur {
+	border-left: 4px solid var( --eco-rouge );
+}
+
+.ecologis__message--attente {
+	border-left: 4px solid var( --eco-gris );
+}
+
+.ecologis__message--succes {
+	border-left: 4px solid var( --eco-vert );
+}
+
+.ecologis__etiquette {
+	font-size: 0.85em;
+	font-weight: 600;
+}
+
+.ecologis__etiquette--ia {
+	color: var( --eco-vert );
+}
+
+.ecologis__etiquette--simule {
+	color: var( --eco-gris );
+}
+
+.ecologis__avertissement {
+	padding: 0.7em 1em;
+	border-radius: 0.4em;
+	font-size: 0.95em;
+}
+
+.ecologis__avertissement--fiches {
+	background: #eaf3ec;
+}
+
+.ecologis__avertissement--hors-fiches {
+	background: #fdf0e3;
+	border-left: 4px solid var( --eco-orange );
+	font-weight: 600;
+}
+
+.ecologis__alertes,
+.ecologis__hauteur {
+	display: block;
+	padding: 0.7em 1em 0.7em 2em;
+	border-radius: 0.4em;
+	background: #fdf0e3;
+	color: #6b3205;
+}
+
+a.ecologis__hauteur,
+.ecologis__hauteur a {
+	padding-left: 1em;
+	color: #6b3205;
+}
+
+.ecologis__cartes {
+	display: grid;
+	gap: 1em;
+	grid-template-columns: repeat( auto-fit, minmax( 13rem, 1fr ) );
+}
+
+.ecologis__carte,
+.ecologis__fiche {
+	padding: 1em;
+	border-radius: 0.6em;
+	background: var( --eco-fond );
+}
+
+.ecologis__carte {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+}
+
+/* Lien vers la fiche et avertissement « En hauteur » en bas de chaque carte :
+   ils restent alignés d'une carte à l'autre. */
+.ecologis__carte .ecologis__lien {
+	margin-top: auto;
+}
+
+.ecologis .ecologis__hauteur--carte {
+	margin-top: 0.8em;
+	padding: 0.5em 0.7em;
+	font-size: 0.9em;
+}
+
+.ecologis__carte h4,
+.ecologis__fiche h2 {
+	margin: 0 0 0.4em;
+}
+
+.ecologis__pastille {
+	display: inline-block;
+	font-size: 0.85em;
+	padding: 0.1em 0.7em;
+	border-radius: 999px;
+	border: 1px solid currentColor;
+}
+
+.ecologis__pour-vous {
+	border-left: 3px solid var( --eco-vert );
+	padding-left: 0.7em;
+}
+
+.ecologis__precaution {
+	color: #6b3205;
+}
+
+.ecologis__encouragement {
+	font-style: italic;
+}
+
+.ecologis__bandeau {
+	padding: 0.5em 1em;
+	background: #f1e4e3;
+	color: var( --eco-rouge );
+}
+
+.ecologis--fiches .ecologis__fiche {
+	margin-bottom: 1.5em;
+	scroll-margin-top: 5rem;
+}
+
+/* Sources : vérifiée en vert, ancienne en orange, non fiable en rouge (exemple du cours). */
+.ecologis__source--verifiee strong {
+	color: var( --eco-vert );
+}
+
+.ecologis__source--ancienne strong {
+	color: var( --eco-orange );
+}
+
+.ecologis__source--non_fiable strong,
+.ecologis__source--absente strong {
+	color: var( --eco-rouge );
+}
+
+.ecologis__conversation {
+	display: flex;
+	flex-direction: column;
+	gap: 0.6em;
+	margin-bottom: 1em;
+}
+
+.ecologis__bulle {
+	max-width: 85%;
+	padding: 0.6em 0.9em;
+	border-radius: 0.8em;
+	background: var( --eco-fond );
+}
+
+.ecologis__bulle p {
+	margin: 0.2em 0;
+}
+
+.ecologis__bulle--personne {
+	align-self: flex-end;
+	background: #e3eee6;
+}
+
+.ecologis__boutons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5em;
+	align-items: center;
+}
+
+.ecologis__apercu img {
+	max-width: 100%;
+	max-height: 22rem;
+	border-radius: 0.6em;
+}
+
+@media ( max-width: 600px ) {
+	.ecologis__bulle {
+		max-width: 100%;
+	}
+}
+
+/* Bouton de démonstration « Avec l'IA / Sans IA / IA en panne » (personnes connectées). */
+.ecologis__bascule {
+	margin: 0.8em 0 1.2em;
+	padding: 0.6em 0.9em;
+	border: 2px dashed var( --eco-gris );
+	border-radius: 0.6em;
+}
+
+.ecologis__bascule legend {
+	font-weight: 700;
+	padding: 0 0.3em;
+}
+
+.ecologis__bascule label {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35em;
+	min-height: 44px;
+	margin-right: 1.2em;
+}
+
+.ecologis__bascule label:has( input:disabled ) {
+	opacity: 0.55;
+}
+
+.ecologis__version--simule {
+	border-left: 4px solid var( --eco-gris );
+}
+
+.ecologis__version--panne {
+	border-left: 4px solid var( --eco-orange );
+	font-weight: 700;
+}
+
+/* Lien des fiches vers le Chatbot. */
+.ecologis__vers-chatbot {
+	padding: 0.7em 1em;
+	border-radius: 0.6em;
+	background: var( --eco-fond );
+}
+
+/* Barre de navigation des pages de la démo (pas le menu du site) :
+   « Accueil de la démo », puis un titre par groupe et un lien par ligne. */
+.ecologis__nav {
+	margin: 0 0 1.4em;
+	padding: 0.8em 1em;
+	border-radius: 0.6em;
+	background: var( --eco-fond );
+}
+
+.ecologis__nav-accueil {
+	margin: 0 0 0.6em;
+	font-weight: 700;
+}
+
+.ecologis__nav-groupes {
+	display: grid;
+	gap: 0.6em 2em;
+	grid-template-columns: repeat( auto-fit, minmax( 12rem, 1fr ) );
+}
+
+.ecologis__nav-titre {
+	margin: 0 0 0.2em;
+	font-weight: 700;
+	color: var( --eco-gris );
+}
+
+.ecologis__nav ul {
+	margin: 0;
+	padding-left: 1.2em;
+	list-style: disc;
+}
+
+.ecologis__nav li a {
+	display: inline-block;
+	padding: 0.2em 0;
+	min-height: 24px;
+}
+
+.ecologis__nav a[aria-current="page"] {
+	font-weight: 700;
+	text-decoration: none;
+}
